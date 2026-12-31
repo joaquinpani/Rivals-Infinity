@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/.clang-format
+!/*.md
+!/LICENSE*
+!/build.cmd
+!/Infinity.cs
+!/arte50.ps1
+!/preparar50.py
+!/orden_steam.py
+!/rutas50.py
+!/src/
+!/src/*.cpp
+!/src/*.h
+!/src/*.def
+!/tests/
+!/tests/*.cpp

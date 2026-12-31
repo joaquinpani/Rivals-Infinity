@@ -1,0 +1,6 @@
+LIBRARY RoAPad_50
+EXPORTS
+ XInputGetState=_GameState@8
+ XInputGetCapabilities=_GameCaps@12
+ XInputSetState=_GameFeedback@8
+ XInputEnable=_GameEnable@4
