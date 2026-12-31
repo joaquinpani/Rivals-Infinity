@@ -5,7 +5,7 @@
 **Rivals Infinity** es un mod de *Rivals of Aether* para partidas locales. Queremos mejorar los menús y facilitar la selección de personajes de Steam Workshop. También agregamos música, efectos de sonido y una animación de entrada al combate.
 
 <p align="center">
-  <a href="#instalar">Descargas</a> · <a href="#combate">Qué cambia</a> · <a href="#historia">Modo historia</a> · <a href="#uso-de-ia">Uso de IA</a>
+  <a href="#instalar">Descargas</a> · <a href="#combate">Qué cambia</a> · <a href="#historia">Modo historia</a> · <a href="#uso-de-ia">Uso de IA</a> · <a href="#creditos">Créditos</a>
 </p>
 
 <p align="center">
@@ -95,6 +95,19 @@ Yo decidí qué cambios quería, probé las versiones y fui ajustando el resulta
 
 Comparto el código y los resultados como parte de ese aprendizaje. Este proyecto no representa el trabajo que hago a mano.
 
-[Descargar el código fuente](https://github.com/joaquinpani/Rivals-Infinity/archive/refs/heads/main.zip) · [Cómo compilar](DESARROLLO.md) · [Licencia GPLv3](LICENSE) · [Créditos](CREDITOS.md)
+[Descargar el código fuente](https://github.com/joaquinpani/Rivals-Infinity/archive/refs/heads/main.zip) · [Cómo compilar](DESARROLLO.md)
 
-Proyecto independiente de JM Studios, sin afiliación oficial con los creadores de *Rivals of Aether*.
+<a name="creditos"></a>
+## Créditos y derechos
+
+**Juego original** · [Rivals of Aether](https://store.steampowered.com/app/383980/Rivals_of_Aether/) fue desarrollado y publicado por **Aether Studios**.
+
+**Mod Rivals Infinity** · Joaquín Pani (Joaquín Maker), en nombre de **JM Studios**.
+
+**Comunidad de Steam Workshop** · Gracias a quienes crearon los luchadores, retratos y animaciones que aparecen en las capturas. En los [créditos de recursos](CREDITOS.md) puedes consultar los nombres de sus autores y visitar las páginas de los mods de ejemplo.
+
+**Audio** · La música y los efectos de Infinity utilizan, entre otras fuentes, muestras de VSCO 2 Community Edition de Versilian Studios.
+
+Soy el autor de este mod. **No soy el creador de Rivals of Aether ni reclamo la propiedad del juego, su nombre, sus personajes, sus gráficos o su música.** Los derechos sobre el juego y las obras de terceros corresponden a sus respectivos titulares.
+
+Rivals Infinity es un proyecto de fans independiente, sin afiliación ni respaldo oficial de Aether Studios. Para jugar necesitas tu propia copia de Rivals of Aether. La [licencia GPLv3](LICENSE) cubre el código propio del mod y no otorga derechos sobre el juego ni sobre los recursos de terceros.

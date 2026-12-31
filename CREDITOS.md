@@ -1,8 +1,14 @@
 # Créditos y recursos
 
-**Joaquin Maker** · Código propio bajo GNU GPLv3. Proyecto independiente hecho con IA.
+## Juego original
 
-La instalación usa una copia local de Rivals of Aether. Los personajes, sprites y marcas pertenecen a sus autores y titulares. No soy propietario de esos sprites. Son ejemplos de mods disponibles en Workshop. Sus condiciones de reutilización dependen de cada autor. La licencia del código de Infinity no se extiende al juego ni a esas obras.
+[Aether Studios](https://store.steampowered.com/app/383980/Rivals_of_Aether/) desarrolló y publicó *Rivals of Aether*. Rivals Infinity es un mod de fans independiente y no cuenta con respaldo oficial del estudio.
+
+## Rivals Infinity
+
+**Joaquín Pani (Joaquín Maker) · JM Studios**. Dirección del mod, selección de cambios y pruebas. El proyecto utiliza [inteligencia artificial](README.md#uso-de-ia) como parte de su desarrollo.
+
+No soy el creador del juego original ni reclamo derechos sobre sus personajes, marcas, gráficos, música o contenido de la comunidad. Los derechos pertenecen a sus respectivos titulares. La [GPLv3](LICENSE) se aplica al código propio de Infinity. Que un mod se pueda descargar de Workshop no significa que se pueda redistribuir libremente.
 
 ## Ejemplos de la portada
 
