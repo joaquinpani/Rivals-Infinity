@@ -142,12 +142,12 @@ def get_pack(path, expected):
             expected = BASE_HASH
             print('Infinity Orbit detectado. Se reutilizan las seis pistas verificadas.')
     if not path.exists():
-        url = 'https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.1/' + path.name
+        url = 'https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.2/' + path.name
         with tempfile.TemporaryDirectory(dir=path.parent) as d:
             tmp = Path(d) / 'download'
             with urllib.request.urlopen(url,timeout=90) as src, tmp.open('xb') as dst:
                 shutil.copyfileobj(src,dst)
-            require(digest(tmp)==expected,'Falló la verificación de la descarga.')
+            require(digest(tmp)==expected,'FallÃ³ la verificaciÃ³n de la descarga.')
             tmp.rename(path)
     require(digest(path)==expected,'Recursos incompletos o incompatibles.')
     return path, tracks

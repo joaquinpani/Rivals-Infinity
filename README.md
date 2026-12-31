@@ -1,6 +1,6 @@
 # Rivals Infinity
 
-**Joaquin Maker** · Windows · Beta 01 · [Descargas](https://github.com/joaquinpani/Rivals-Infinity/releases) · [Instalación](LEEME.md) · [Créditos](CREDITOS.md)
+**Joaquin Maker** · Windows · Beta 02 · [Descargas](https://github.com/joaquinpani/Rivals-Infinity/releases) · [Instalación](LEEME.md) · [Créditos](CREDITOS.md)
 
 Infinity transforma la presentación de los combates locales de Rivals of Aether. Desde la selección del primer luchador hasta la cuenta atrás, la música, los retratos y las transiciones comparten una identidad visual. Esta primera beta se centra en imagen y sonido.
 
@@ -12,8 +12,8 @@ Necesitas el Rivals of Aether original en Steam para Windows, PowerShell 7, Pyth
 
 | Descarga | Cuándo elegirla |
 | --- | --- |
-| [Ligera](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.1/Infinity-Ligero.zip) | Descarga los recursos al instalar. Si tienes Infinity Orbit, comprueba y reutiliza sus seis pistas. |
-| [Completa](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.1/Infinity-Completo.zip) | Incluye los recursos del mod. No depende del compañero ni necesita descargar otro paquete de Infinity. |
+| [Ligera](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.2/Infinity-Ligero.zip) | Descarga los recursos al instalar. Si tienes Infinity Orbit, comprueba y reutiliza sus seis pistas. |
+| [Completa](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.2/Infinity-Completo.zip) | Incluye los recursos del mod. No depende del compañero ni necesita descargar otro paquete de Infinity. |
 | [Código fuente](https://github.com/joaquinpani/Rivals-Infinity/archive/refs/heads/main.zip) | Para estudiar el proyecto, compilarlo y contribuir. |
 
 Se genera una copia independiente. Los instaladores comprueban la versión antes de aplicar los cambios. Versión de referencia de Rivals para Windows **2.1.9.1**. Compatibilidad en línea, Steam Deck y otras versiones del juego sin validar. [Notificar un problema](https://github.com/joaquinpani/Rivals-Infinity/issues).
