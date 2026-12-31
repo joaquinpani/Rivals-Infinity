@@ -1,23 +1,30 @@
-# Rivals Infinity
+<p align="center">
+  <img src="media/rivals-infinity.png" width="490" alt="Rivals of Aether Infinity">
+</p>
 
-Infinity transforma la presentación de los combates locales de *Rivals of Aether*. Elige a tus luchadores, cruza el portal de READY y mira cómo aparecen los rivales antes de la cuenta atrás.
+**Rivals Infinity** es un mod de *Rivals of Aether* para partidas locales. Queremos mejorar los menús y facilitar la selección de personajes de Steam Workshop. También agregamos música, efectos de sonido y una animación de entrada al combate.
 
 <p align="center">
-  <img src="media/entrada.gif" width="800" alt="Entrada de los luchadores antes del combate en Infinity">
+  <a href="#instalar">Descargas</a> · <a href="#combate">Qué cambia</a> · <a href="#historia">Modo historia</a> · <a href="#uso-de-ia">Uso de IA</a>
 </p>
 
 <p align="center">
-  <a href="#instalar">Instalar Infinity</a> · <a href="#combate">Ver el combate</a> · <a href="#historia">Modo historia</a>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/novedades-oscuro.png">
+    <source media="(prefers-color-scheme: light)" srcset="media/novedades-claro.png">
+    <img src="media/novedades-claro.png" width="960" alt="3 temas musicales, 29 muestras de audio distintas, 50 casillas por página, hasta 4 jugadores locales, portal animado de READY y 3 finales sonoros para la entrada al combate.">
+  </picture>
 </p>
 
 <a name="instalar"></a>
-## ![Elige cómo instalar](media/instalar.gif)
+## Descargas
 
-Las dos ediciones ofrecen la misma experiencia. Elige la **ligera** si quieres descargar los recursos durante la instalación o la **completa** si prefieres tenerlos en un solo ZIP.
+Ambas descargas incluyen las mismas mejoras. Necesitas *Rivals of Aether* en Steam para Windows.
 
-| [![Descargar edición ligera](media/ligera.png)](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Ligero.zip) | [![Descargar edición completa](media/completa.png)](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Completo.zip) |
-| :---: | :---: |
-| **381 KB** · Requiere conexión para descargar los recursos que falten. | **16,3 MB** · Incluye los recursos de Infinity. El juego se compra por separado. |
+| Descarga | Tamaño | Qué incluye |
+| :--- | ---: | :--- |
+| [**↓ Edición completa**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Completo.zip) | 16,3 MB | El instalador y todos los recursos de Infinity en un solo ZIP. |
+| [**↓ Edición ligera**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Ligero.zip) | 381 KB | El instalador descarga los recursos que necesita al ejecutarse. |
 
 <details>
 <summary><strong>Ver requisitos y pasos de instalación</strong></summary>
@@ -36,52 +43,57 @@ Versión de referencia en Windows **2.1.9.1**. Quedan por comprobar otras versio
 </details>
 
 <a name="combate"></a>
-## ![Del selector al combate](media/versus.gif)
+## Menús y selección de personajes
 
-### Elige a tu luchador y a tu rival
+El selector organiza tus luchadores de Workshop en páginas de hasta 50 casillas. Puedes cambiar de página y elegir personaje con teclado o mando.
 
-| [![Selector con los retratos de los luchadores](media/selector.png)](media/selector.png) | [![Selección de un rival controlado por la CPU](media/cpu.png)](media/cpu.png) |
-| :--- | :--- |
-| **Selector de personajes** · Recorre hasta 50 casillas por página con teclado o mando. El catálogo se arma con tus suscripciones de Workshop. | **Rival de la CPU** · El color de cada casilla te indica para qué jugador estás eligiendo. Una animación confirma la selección. |
+[![Selector de personajes de Workshop con 50 casillas](media/selector.png)](media/selector.png)
 
-### Cruza el portal de READY
+En el menú de CPU puedes activar rivales y cambiar el personaje de cada uno. Los colores identifican a los cuatro jugadores.
 
-<p align="center">
-  <img src="media/portal.gif" width="720" alt="El portal de Infinity en la pantalla READY">
-</p>
+[![Menú de selección de CPU con cuatro espacios de jugador](media/cpu.png)](media/cpu.png)
 
-Al confirmar la selección, aparece el portal de READY. Después de elegir el escenario, los retratos presentan a los rivales. La entrada tiene tres finales sonoros que se alternan antes del **3, 2, 1**.
+Los personajes que aparecen en las capturas son [mods de la comunidad](CREDITOS.md). Se descargan por separado.
 
-### Escucha cómo cambia Versus
+## Antes del combate
 
-El menú da paso a dos arreglos para Versus. El violín lleva la melodía y los metales y el bajo refuerzan los momentos de mayor intensidad. Al cambiar de página, elegir un personaje o cancelar, cada acción tiene su propia señal sonora.
+Agregamos una pantalla de confirmación **READY** y una animación que presenta a los luchadores antes de la cuenta atrás.
 
 <p align="center">
-  <a href="media/batalla.png"><img src="media/combate.gif" width="800" alt="Combate local de cuatro jugadores. Pulsa para ver la captura completa"></a>
-  <br>
-  <a href="media/batalla.png">Ver la batalla a tamaño completo</a>
+  <img src="media/portal.gif" width="48%" alt="Pantalla READY">
+  <img src="media/entrada.gif" width="48%" alt="Animación de entrada de los luchadores">
 </p>
 
-Las imágenes proceden de partidas de desarrollo. Los personajes de ejemplo pertenecen a [sus respectivos autores](CREDITOS.md) y se descargan por separado.
+## Música y efectos
+
+El menú principal tiene un tema nuevo y Versus tiene dos arreglos. También cambiamos los sonidos al navegar, seleccionar y cancelar. La animación de entrada alterna entre tres finales sonoros.
+
+<p align="center">
+  <a href="media/batalla.png"><img src="media/combate.gif" width="800" alt="Partida local de cuatro jugadores"></a>
+</p>
 
 <a name="historia"></a>
-## Próximamente · Modo historia
+## Modo historia
+
+Estamos preparando un modo historia para Infinity. La fecha estimada es **enero de 2027**. Por ahora, la opción Historia del menú local muestra este anuncio.
 
 <p align="center">
-  <img src="media/historia.png" width="850" alt="Cartel de Infinity en el menú local que anuncia el modo historia para enero de 2027">
+  <img src="media/historia.png" width="850" alt="Anuncio del modo historia para enero de 2027">
 </p>
-
-**Infinity tendrá un modo historia.** Después de renovar la presentación de los combates locales, el siguiente paso de JM Studios es llevar esa identidad visual y sonora a una campaña.
-
-Por ahora, al elegir **Historia** en el menú local verás el cartel de anuncio. La campaña todavía no está disponible. La fecha prevista es **enero de 2027** y puede cambiar durante el desarrollo.
 
 ---
 
-## Hecho con IA
+## Uso de IA
 
-Soy **Joaquín Pani** y publico *Rivals Infinity* en nombre de **JM Studios**. Dentro del juego firmo como **Joaquín Maker**.
+Soy **Joaquín Pani** y publico este mod en nombre de **JM Studios**. En el juego aparezco como **Joaquín Maker**.
 
-Empecé este proyecto para aprender a usar la inteligencia artificial y descubrir hasta dónde podía llegar con ella. Elegí trabajar en los detalles que rodean una partida, desde cómo se siente recorrer el selector hasta lo que se escucha justo antes de empezar a pelear. Comparto el resultado y el código como parte de ese aprendizaje. Este proyecto no representa mi trabajo manual.
+Empecé Rivals Infinity para aprender a usar la inteligencia artificial en el desarrollo de un mod. Quería saber cuánto podía hacer con estas herramientas en áreas distintas, desde la programación de los menús hasta la música.
+
+Usé IA para trabajar en el código del selector, los gráficos, las animaciones y el audio. También me ayudó a buscar errores, preparar los instaladores y documentar el proyecto.
+
+Yo decidí qué cambios quería, probé las versiones y fui ajustando el resultado. Por ejemplo, para la música de Versus pedí conservar la melodía de violín y darle más fuerza con bajos y metales. También pedí variar el sonido de la entrada para que no se repitiera igual en cada partida.
+
+Comparto el código y los resultados como parte de ese aprendizaje. Este proyecto no representa el trabajo que hago a mano.
 
 [Descargar el código fuente](https://github.com/joaquinpani/Rivals-Infinity/archive/refs/heads/main.zip) · [Cómo compilar](DESARROLLO.md) · [Licencia GPLv3](LICENSE) · [Créditos](CREDITOS.md)
 
