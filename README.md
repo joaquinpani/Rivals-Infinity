@@ -1,6 +1,6 @@
 # Rivals Infinity
 
-**Joaquin Maker** · Windows · Beta 02 · [Descargas](https://github.com/joaquinpani/Rivals-Infinity/releases) · [Instalación](LEEME.md) · [Créditos](CREDITOS.md)
+**Joaquin Maker** · Windows · Beta 02 · [Descargas](https://github.com/joaquinpani/Rivals-Infinity/releases) · [Instalación](LEEME.md) · [Créditos](CREDITOS.md) · [Pruebas y límites](PRUEBAS.md)
 
 Infinity transforma la presentación de los combates locales de Rivals of Aether. Desde la selección del primer luchador hasta la cuenta atrás, la música, los retratos y las transiciones comparten una identidad visual. Esta primera beta se centra en imagen y sonido.
 
