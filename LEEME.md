@@ -1,17 +1,17 @@
-# Rivals Infinity · Beta 04
+# Instalar Rivals Infinity en Windows
 
-**Joaquin Maker · Hecho con IA**
+Usa el juego original de Steam 2.1.9.1, 1,6 GB libres, [Python 3.10 o posterior](https://www.python.org/downloads/windows/) y [PowerShell 7](https://github.com/PowerShell/PowerShell/releases). Los comandos python y pwsh deben estar disponibles. Descarga al menos un luchador de Workshop. Configura el juego en modo ventana y ciérralo. Mantén Steam abierto con la cuenta que tiene las suscripciones.
 
-Proyecto personal para aprender a usar inteligencia artificial y explorar sus posibilidades. No representa mi trabajo manual.
+## Orbit 1.1.0
 
-1. Usa la versión de Steam de Rivals of Aether para Windows. Necesitas 1,6 GB libres, [Python 3.10 o posterior](https://www.python.org/downloads/windows/) y [PowerShell 7](https://github.com/PowerShell/PowerShell/releases). Comprueba que los comandos python y pwsh estén disponibles.
-2. Suscríbete al menos a un luchador compatible con Workshop. Espera a que termine la descarga. Deja Steam abierto, configura Rivals en ventana y cierra el juego.
-3. Extrae todo el ZIP antes de abrir Instalar.cmd. La edición ligera descarga recursos de GitHub y reutiliza las seis pistas de Infinity Orbit si están instaladas y verificadas. La completa ya lleva esos mismos recursos. Ninguna incluye el juego base. Si prefieres descargar manualmente el paquete, deja Infinity-recursos.zip junto a Instalar.cmd.
-4. Abre build/Infinity.exe dentro de la carpeta que muestra el instalador. Puedes añadir ese ejecutable a tu biblioteca de Steam como producto externo. El lanzador reconstruye las páginas según tus suscripciones.
-5. Para desinstalar, cierra el juego y elimina únicamente la carpeta creada en %LOCALAPPDATA%\Joaquin Maker\Rivals Infinity Beta 04. Elimina también el acceso directo si lo añadiste. La beta no sobrescribe instalaciones previas.
+1. Abre [Orbit.exe](https://github.com/joaquinpani/Rivals-Infinity/releases/download/orbit-v1.1.0/Orbit.exe). Si no detecta el original, pulsa **Localizar** y selecciona la carpeta de Steam que contiene RivalsofAether.exe. Puedes encontrarla en Steam desde Administrar → Explorar archivos locales.
+2. Para empezar desde cero, usa **Instalación completa**. Si ya tienes Infinity, elige **Instalación ligera** y pulsa **Buscar** para indicar la carpeta anterior o su subcarpeta Versus50. Orbit verifica los archivos y reconstruye los incompatibles. Si ninguno coincide, elige la completa. El ejecutable y el tamaño final son iguales en ambos modos.
+3. Pulsa **Cambiar** para elegir dónde crear la carpeta Rivals Infinity. La ubicación predeterminada es %LOCALAPPDATA%\JM Studios\Orbit\Rivals Infinity. Usa un destino nuevo fuera de Steam. La copia anterior se conserva.
+4. Pulsa **Instalar Infinity** y espera a que aparezca **Jugar**. El botón **Comprobar** vuelve a leer las suscripciones locales.
+5. Para quitar la instalación gestionada por Orbit, cierra el juego, pulsa **Desinstalar** y revisa la ruta antes de confirmar. La carpeta completa se envía a la Papelera, incluidos los archivos que hayas añadido dentro de ella.
 
-El instalador verifica la versión del juego y los recursos. Genera una copia privada con el módulo de controles de Infinity, los cambios gráficos y de sonido y la portada local. Si Steam cambia la versión del juego, espera una actualización compatible. No copies archivos en la carpeta de Steam ni compartas la copia instalada.
+## Método manual anterior
 
-Pruebas orientadas a partidas locales en Windows. No se ha validado juego en línea, Steam Deck ni funcionamiento en otros sistemas. Infinity Orbit es un compañero opcional. Para probarlo por separado extrae la carpeta InfinityOrbit de Infinity-Orbit-Workshop.zip en %LOCALAPPDATA%\RivalsofAether\workshop. Evita duplicarlo si ya estás suscrito. No ejecuta el instalador.
+Extrae el [ZIP completo de la beta 04](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Completo.zip) y ejecuta Instalar.cmd. También se conserva el [ZIP ligero anterior](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Ligero.zip). Abre build\Infinity.exe desde la instalación creada en %LOCALAPPDATA%\Joaquin Maker\Rivals Infinity Beta 04. Para quitarla, cierra el juego y elimina únicamente esa carpeta. Orbit no administra instalaciones creadas manualmente.
 
-[Fuentes y avisos](https://github.com/joaquinpani/Rivals-Infinity) · [Incidencias](https://github.com/joaquinpani/Rivals-Infinity/issues)
+El juego y los luchadores no se distribuyen con el instalador. No compartas la carpeta instalada. El proyecto está orientado a partidas locales.

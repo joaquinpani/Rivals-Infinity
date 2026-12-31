@@ -1,5 +1,9 @@
 """Actualiza únicamente el catálogo de la copia Versus50, antes de abrirla."""
 from pathlib import Path
+import os
+portable=Path(os.environ['LOCALAPPDATA'])/'JM Studios/Orbit/tools/PowerShell-7.7.1'
+if (portable/'pwsh.exe').is_file():
+    os.environ['PATH']=str(portable)+os.pathsep+os.environ['PATH']
 import json,hashlib,subprocess,sys,tempfile,time
 from orden_steam import BASE,ROOT,STEAM,active_file,read_order,grid
 

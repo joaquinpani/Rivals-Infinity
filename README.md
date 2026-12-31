@@ -19,28 +19,16 @@
 <a name="instalar"></a>
 ## Descargas
 
-Ambas descargas incluyen las mismas mejoras. Necesitas *Rivals of Aether* en Steam para Windows.
+| Opción | Para qué sirve |
+| --- | --- |
+| [**Descargar Orbit 1.1.0**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/orbit-v1.1.0/Orbit.exe) | Un instalador gráfico para Windows. Elige instalación completa o ligera, localiza el juego y cambia la carpeta de destino. |
+| [**Instalación manual**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Completo.zip) | Extrae el ZIP de la beta 04 y ejecuta **Instalar.cmd** sin usar Orbit. |
 
-| Descarga | Tamaño | Qué incluye |
-| :--- | ---: | :--- |
-| [**↓ Edición completa**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Completo.zip) | 16,3 MB | El instalador y todos los recursos de Infinity en un solo ZIP. |
-| [**↓ Edición ligera**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Ligero.zip) | 381 KB | El instalador descarga los recursos que necesita al ejecutarse. |
+La instalación completa usa los recursos incluidos. La ligera aprovecha archivos verificados de una copia anterior de Infinity para ahorrar tiempo. Las dos requieren el juego original y crean una carpeta independiente.
 
-<details>
-<summary><strong>Ver requisitos y pasos de instalación</strong></summary>
+Necesitas *Rivals of Aether* 2.1.9.1 en Steam para Windows, 1,6 GB libres, [Python 3.10 o posterior](https://www.python.org/downloads/windows/), [PowerShell 7](https://github.com/PowerShell/PowerShell/releases) y al menos un luchador de Workshop. Deja Steam abierto y cierra Rivals después de configurarlo en modo ventana.
 
-Necesitas *Rivals of Aether* en Steam para Windows, 1,6 GB libres, [Python 3.10 o posterior](https://www.python.org/downloads/windows/) y [PowerShell 7](https://github.com/PowerShell/PowerShell/releases).
-
-1. Descarga al menos un luchador de Workshop y espera a que Steam termine la descarga.
-2. Configura el juego en modo ventana. Cierra Rivals y deja Steam abierto.
-3. Extrae el ZIP y ejecuta **Instalar.cmd**. El instalador comprueba la versión del juego y crea una copia independiente.
-4. Abre **build/Infinity.exe** desde la carpeta que te muestra el instalador.
-
-Versión de referencia en Windows **2.1.9.1**. Quedan por comprobar otras versiones, Steam Deck y el juego en línea.
-
-[Guía de instalación](LEEME.md) · [Informar de un problema](https://github.com/joaquinpani/Rivals-Infinity/issues)
-
-</details>
+[Guía de instalación y desinstalación](LEEME.md) · [Pruebas](PRUEBAS.md) · [Informar de un problema](https://github.com/joaquinpani/Rivals-Infinity/issues)
 
 <a name="combate"></a>
 ## Menús y selección de personajes

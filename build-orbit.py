@@ -1,0 +1,14 @@
+from pathlib import Path
+import zipfile,subprocess,os,hashlib,sys
+base=Path(__file__).resolve().parent
+os.chdir(base)
+out=base/'build'
+out.mkdir(exist_ok=True)
+pack=Path(sys.argv[1]).resolve()
+assert hashlib.sha256(pack.read_bytes()).hexdigest()=='e87b5418881b6e367d9e4250f6cbafd093ba9b075ab71ec753e856f0826b0e90'
+files=['LICENSE','CREDITOS.md','installer/setup.py','installer/recursos.json','installer/reuse.json','orbit.py','preparar50.py','arte50.ps1','rutas50.py','orden_steam.py','build/Infinity.exe','build/RoAPad_50.dll','build/Atlas.exe','build/Title.exe']
+with zipfile.ZipFile(out/'Orbit.zip','w',zipfile.ZIP_DEFLATED) as z:
+    for f in files:z.write(f,f)
+    z.write(pack,'Infinity-recursos.zip',compress_type=zipfile.ZIP_STORED)
+if '--pack' not in sys.argv:
+    subprocess.run([Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/codepage:65001','/target:winexe','/optimize+','/win32icon:media\\Infinity.ico','/resource:media\\rivals-infinity.png,logo','/resource:build\\Orbit.zip,pack','/reference:System.IO.Compression.dll','/reference:System.IO.Compression.FileSystem.dll','/reference:Microsoft.VisualBasic.dll','/out:build\\Orbit.exe','installer\\Orbit.cs'],check=True)

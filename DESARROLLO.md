@@ -9,10 +9,11 @@ Usa Visual Studio 2022 con C++ de escritorio para x86, Windows SDK y el compilad
 - ready.h, pulso.h, digit.h y remate.h coordinan READY, presentación, reinicio y cuenta atrás. sonido50.h y mezcla.h controlan el audio.
 - Infinity.cs prepara las páginas e inicia la copia de Windows. Los scripts orden_steam.py, rutas50.py, preparar50.py y arte50.ps1 leen las suscripciones locales. No publiques las carpetas generadas.
 - installer/setup.py valida hashes y crea la copia privada. Atlas.cs transforma los gráficos a partir del original local y los cambios de la beta. Title.cs genera siluetas opcionales desde las suscripciones del jugador.
-- workshop/Orbit.cs permite generar las seis animaciones y la portada del compañero. Compila con csc y System.Drawing.dll y ejecuta desde la raíz.
 
-## Empaquetar
+## Compilar Orbit
 
-Coloca Infinity-recursos.zip de la versión de GitHub en una carpeta publicar junto a la raíz del repositorio, un nivel por encima de empaquetar.py. Ejecuta `python empaquetar.py`. El proceso comprueba el hash del recurso y genera los ZIP ligero y completo. No incluyas el juego, partidas, datos de usuarios, sprites de terceros ni credenciales en ningún paquete.
+Tras ejecutar build.cmd, descarga [Infinity-recursos.zip](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-recursos.zip) y ejecuta `python build-orbit.py Infinity-recursos.zip` desde la raíz. El resultado es build/Orbit.exe. El script comprueba SHA-256 y empaqueta exclusivamente los archivos enumerados. Requiere Windows x64 y el compilador de .NET Framework 4.x.
 
-El instalador solo admite los archivos originales correspondientes al manifiesto de esa versión. Una actualización de Steam puede requerir una nueva beta. La prueba es local y no certifica compatibilidad con todos los equipos.
+El programa de Windows está en installer/Orbit.cs. orbit.py comprueba el juego base y el catálogo. installer/setup.py crea una copia temporal y la renombra solo después de verificarla. installer/recursos.json identifica el contenido del paquete y installer/reuse.json identifica los archivos de Infinity que se pueden reutilizar. La edición ligera nunca importa ejecutables ni scripts de otra instalación.
+
+Para regenerar los ZIP del método manual, coloca Infinity-recursos.zip en la carpeta publicar junto al repositorio y ejecuta `python empaquetar.py`. No compartas los archivos del juego instalado.

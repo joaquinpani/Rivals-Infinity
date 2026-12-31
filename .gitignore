@@ -35,3 +35,10 @@
 !/workshop/Infinity/sounds/*.ogg
 !/Instalar.cmd
 !/empaquetar.py
+
+!/installer/*.json
+!/orbit.py
+!/build-orbit.py
+
+/workshop/
+/media/orbit.gif
