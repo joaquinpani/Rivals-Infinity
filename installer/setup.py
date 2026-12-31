@@ -137,6 +137,8 @@ def get_pack(path, expected):
     tracks = {}
     if not path.exists():
         tracks = local_music(workshop(steam_root()))
+        if not tracks and os.environ.get('LOCALAPPDATA'):
+            tracks = local_music(Path(os.environ['LOCALAPPDATA'])/'RivalsofAether'/'workshop')
         if tracks:
             path = path.with_name('Infinity-base.zip')
             expected = BASE_HASH

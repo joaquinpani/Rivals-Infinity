@@ -41,11 +41,12 @@ internal static class Infinity {
     static int Main(string[] args) {
         bool check = args.Length == 1 && args[0] == "--check";
         try {
+            if (check) { CheckInstallation(); return 0; }
             bool first;
             using (var guard = new Mutex(false, @"Local\RivalsVersus50Launcher", out first)) {
                 if (!first) return 3;
                 CheckInstallation();
-                if (!check) Launch();
+                Launch();
             }
             return 0;
         } catch (Exception ex) {
