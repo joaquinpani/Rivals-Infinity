@@ -74,7 +74,8 @@ def group(b,replacements):
         require(group_item(result,i)==replacements.get(i,group_item(b,i)),'Error de audio')
     return result
 
-def graphics(game,z,m,work):
+def graphics(game,z,m,work,patches=None):
+    textures_zip=patches or z
     b=bytearray((game/'data.win').read_bytes())
     parts=chunks(b)
     textures=seq(b,parts[b'TXTR'])
@@ -83,9 +84,9 @@ def graphics(game,z,m,work):
         b[pos]^=delta
     for i in m['pages']:
         (work/f'{i}.base.png').write_bytes(image(b,textures[i])[2])
-        (work/f'{i}.delta').write_bytes(z.read(f'{i}.delta'))
+        (work/f'{i}.delta').write_bytes(textures_zip.read(f'{i}.delta'))
     shutil.copyfile(game/'splash.png',work/'splash.base.png')
-    (work/'splash.delta').write_bytes(z.read('splash.delta'))
+    (work/'splash.delta').write_bytes(textures_zip.read('splash.delta'))
     subprocess.run([BASE.parent/'build/Atlas.exe','apply',work],check=True)
     shutil.copyfile(work/'splash.png',game/'splash.png')
     for i in sorted(m['pages'],reverse=True):
@@ -178,6 +179,33 @@ def get_pack(path, expected, temp):
                     z.writestr(name,source.read(name))
     return combined
 
+LITE_LOGO='2fbdca5e3ee105c6c90dd7741f8727cd13febe42dd916f4b7ee7f683f3807a2d'
+LITE_ZIP='29daaa428bace1cfd2d9d27e7740b3463d8d4d1d65eba7d00312cdc3d7a02248'
+
+def stage_assets(folder):
+    if not folder:
+        return None,None
+    # Only these two exact files are accepted. No Workshop code is run.
+    def verified(name,limit,checksum):
+        try:
+            path=folder/name
+            if path.is_file() and path.stat().st_size<=limit:
+                b=path.read_bytes()
+                if sha(b)==checksum:
+                    return b
+        except OSError:
+            pass
+    logo=verified('sprites/bg2_strip1.png',200000,LITE_LOGO)
+    patches=verified('Infinity-texturas.zip',3100000,LITE_ZIP)
+    return logo,patches
+
+def lite_stage():
+    for lib in libraries(steam_root()):
+        for folder in (lib/'steamapps/workshop/content/383980').glob('*'):
+            if folder.name.isdecimal() and any(stage_assets(folder)):
+                return folder
+    return None
+
 def install(target,pack,expected,source=None,previous=None,orbit=False):
     source=(source or game_dir()).resolve()
     target=target.resolve()
@@ -191,7 +219,8 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
         require(target.name=='Rivals Infinity','Destino de Orbit no válido.')
         require(not any(p.name.lower() in ('steamapps','rivalsofaether') for p in target.parents),'Usa una carpeta fuera de Steam y de las partidas.')
     reuse={}
-    if previous:
+    logo,patches=stage_assets(previous)
+    if previous and not (logo or patches):
         for name,h in json.loads((BASE/'reuse.json').read_text()).items():
             f=previous/name
             if f.is_file() and digest(f)==h:
@@ -217,6 +246,14 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
             game=stage/'Versus50'
             game.mkdir(parents=True)
             (stage/'build').mkdir()
+            if logo:
+                (Path(tmp)/'logo.png').write_bytes(logo)
+                subprocess.run([BASE.parent/'build/Atlas.exe','stage-logo',tmp],check=True)
+                raw=Path(tmp)/'logo.bgra'
+                require(digest(raw)==INDEX['InfinityLogo.bgra'][1],'Logo incompatible.')
+                reuse['InfinityLogo.bgra']=(raw,INDEX['InfinityLogo.bgra'][1])
+            if logo or patches:
+                print('Texturas: '+str(int(bool(logo))+15*int(bool(patches))))
             for name,(f,h) in reuse.items():
                 shutil.copyfile(f,game/name)
                 require(digest(game/name)==h,'La copia anterior cambió durante la instalación.')
@@ -244,7 +281,12 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
                 for idx,replacement in changes:
                     lines[idx]=replacement.encode()
                 f.write_bytes(b''.join(lines))
-            if 'data.win' not in reuse:
+            if patches:
+                import io
+                with zipfile.ZipFile(io.BytesIO(patches)) as tex:
+                    require(set(tex.namelist())=={f for f in INDEX if f.endswith('.delta')},'Texturas incompletas.')
+                    graphics(game,z,m,Path(tmp),tex)
+            elif 'data.win' not in reuse:
                 graphics(game,z,m,Path(tmp))
             for g,entries in m['groups'].items():
                 f=game/f'audiogroup{g}.dat'

@@ -1,3 +1,7 @@
+# Orbit 1.2.0
+
+Pruebas locales con la carpeta de Infinity Lite, con y sin el ZIP opcional de texturas. Las dos instalaciones generaron los mismos siete archivos verificados que la completa. Se detectaron 107 luchadores en tres páginas. La prueba usa los archivos locales del escenario. Falta verificar la descarga desde Steam en otro equipo.
+
 # Pruebas locales de Orbit 1.1.0
 
 Equipo de prueba con Windows, Steam conectado, Rivals of Aether 2.1.9.1, Python 3.14 y PowerShell 7.7.1. Se comprobó visualmente la ventana de Orbit con ambas opciones. El catálogo detectó 107 luchadores en tres páginas.

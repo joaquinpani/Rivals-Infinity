@@ -17,6 +17,13 @@ class Atlas {
         return data;
     }
     static void Main(string[] args) {
+        if (args[0]=="stage-logo") {
+            using(var b=new Bitmap(Path.Combine(args[1],"logo.png"))) {
+                if (b.Width!=345 || b.Height!=187) throw new InvalidDataException("Logo");
+                File.WriteAllBytes(Path.Combine(args[1],"logo.bgra"),Pixels(b,345,187));
+            }
+            return;
+        }
         // One batch keeps the bitmap codec in the same process for all pages.
         foreach(string original in Directory.GetFiles(args[1],"*.base.png")){
             string key=original.Substring(0,original.Length-9);

@@ -21,10 +21,10 @@
 
 | Opción | Para qué sirve |
 | --- | --- |
-| [**Descargar Orbit 1.1.0**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/orbit-v1.1.0/Orbit.exe) | Un instalador gráfico para Windows. Elige instalación completa o ligera, localiza el juego y cambia la carpeta de destino. |
+| [**Descargar Orbit 1.2.0**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/orbit-v1.2.0/Orbit.exe) | Un instalador gráfico para Windows. Elige instalación completa o ligera, localiza el juego y cambia la carpeta de destino. |
 | [**Instalación manual**](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.4/Infinity-Completo.zip) | Extrae el ZIP de la beta 04 y ejecuta **Instalar.cmd** sin usar Orbit. |
 
-La instalación completa usa los recursos incluidos. La ligera aprovecha archivos verificados de una copia anterior de Infinity para ahorrar tiempo. Las dos requieren el juego original y crean una carpeta independiente.
+La instalación ligera puede reutilizar una copia anterior de Infinity o el logotipo del escenario Infinity Lite de Steam Workshop. Orbit verifica el archivo y completa las demás texturas con sus recursos incluidos. La suscripción por sí sola solo añade el escenario. Ambos modos usan el mismo instalador y ocupan lo mismo al terminar.
 
 Necesitas *Rivals of Aether* 2.1.9.1 en Steam para Windows, 1,6 GB libres, [Python 3.10 o posterior](https://www.python.org/downloads/windows/), [PowerShell 7](https://github.com/PowerShell/PowerShell/releases) y al menos un luchador de Workshop. Deja Steam abierto y cierra Rivals después de configurarlo en modo ventana.
 

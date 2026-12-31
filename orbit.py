@@ -17,6 +17,10 @@ def main():
     n=len(roster(active_file()))
     require(n>0,'Descarga al menos un luchador de Steam Workshop.')
     print(f'{n} luchadores detectados')
+    if command=='check':
+        stage=lite_stage()
+        if stage:
+            print('Workshop='+str(stage))
     if command=='install':
         old=os.environ.get('ORBIT_PREVIOUS')
         install(Path(os.environ['ORBIT_TARGET']),pack,'e87b5418881b6e367d9e4250f6cbafd093ba9b075ab71ec753e856f0826b0e90',

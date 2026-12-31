@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Reflection;
 using System.Text;
 using Microsoft.VisualBasic.FileIO;
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
 class Orbit:Form {
  static readonly string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"JM Studios","Orbit");
  static readonly string config=Path.Combine(home,"carpetas.txt");
@@ -37,7 +37,7 @@ class Orbit:Form {
  void Paths(){
   orig.Text=source.Length==0?"Selecciona la carpeta de Rivals of Aether":source;
   dest.Text=game;
-  prior.Text=previous.Length==0?"Selecciona tu copia anterior de Infinity":previous;
+  prior.Text=previous.Length==0?"Elige Infinity Lite o una copia de Infinity":previous;
   foreach(var l in new[]{orig,dest,prior})tip.SetToolTip(l,l.Text);
  }
  void Save(){
@@ -65,7 +65,7 @@ class Orbit:Form {
   }
   Text="Orbit  ·  Rivals Infinity"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   ClientSize=new Size(666,590);BackColor=Color.FromArgb(16,18,34);StartPosition=FormStartPosition.CenterScreen;MaximizeBox=false;FormBorderStyle=FormBorderStyle.FixedSingle;AutoScaleMode=AutoScaleMode.None;
-  Txt("Instalador  v1.1.0",473,16,161,32,15,muted,true).TextAlign=ContentAlignment.MiddleRight;
+  Txt("Instalador  v1.2.0",473,16,161,32,15,muted,true).TextAlign=ContentAlignment.MiddleRight;
   Controls.Add(new PictureBox{Image=Image.FromStream(Data("logo")),SizeMode=PictureBoxSizeMode.Zoom,Location=new Point(28,56),Size=new Size(245,134)});
   Txt("Rivals Infinity",302,57,330,44,35,Color.White,true);
   state=Txt("Comprobando instalación…",304,104,335,30,17,mint,true);
@@ -77,7 +77,7 @@ class Orbit:Form {
   orig=Txt("",32,303,465,26,14,Color.White,false);chooseBase=Btn("Localizar",510,288,124,36,surface);
   Txt("DESTINO DE INFINITY",32,341,300,21,13,muted,true);
   dest=Txt("",32,362,465,26,14,Color.White,false);chooseDest=Btn("Cambiar",510,347,124,36,surface);
-  var label=Txt("INFINITY ANTERIOR",32,400,300,21,13,muted,true);
+  var label=Txt("INFINITY LITE  /  COPIA ANTERIOR",32,400,300,21,13,muted,true);
   prior=Txt("",32,421,465,26,14,Color.White,false);chooseOld=Btn("Buscar",510,406,124,36,surface);
   var heading=Txt("STEAM WORKSHOP",32,408,220,23,13,muted,true);
   steam=Txt("Buscando luchadores…",32,430,462,33,18,Color.White,true);
@@ -105,7 +105,7 @@ class Orbit:Form {
    game=next;Paths();UpdateUI();
   };
   chooseOld.Click+=(s,e)=>{
-   string d=Pick("Elige la carpeta de Infinity anterior o su subcarpeta Versus50.",previous);
+   string d=Pick("Elige Infinity Lite de Workshop o la carpeta de Infinity anterior.",previous);
    if(d==null)return;
    previous=d;Paths();UpdateUI();
   };
@@ -142,9 +142,13 @@ class Orbit:Form {
  if(!Directory.Exists(temp)){Directory.CreateDirectory(temp);using(var z=new ZipArchive(Data("pack"),ZipArchiveMode.Read))z.ExtractToDirectory(temp);}
  if(source.Length==0||!Directory.Exists(source))source=Python("orbit.py find");
  return Python(install?"orbit.py install":"orbit.py check");});
+ if(!install){
+  foreach(string line in result.Split('\n'))
+    if(line.StartsWith("Workshop=") && (!Directory.Exists(previous) || previous.IndexOf("steamapps",StringComparison.OrdinalIgnoreCase)>=0)) previous=line.Substring(9).Trim();
+ }
  steam.Text=result.Split('\n')[0].Trim();ok=true;Save();
  if(install && oldForRun.Length>0){
-  foreach(string line in result.Split('\n'))if(line.StartsWith("Reutilizados:"))steam.Text+="  ·  "+line.Trim();
+  foreach(string line in result.Split('\n'))if(line.StartsWith("Reutilizados:")||line.StartsWith("Texturas:"))steam.Text+="  ·  "+line.Trim();
  }
  }
  catch(Exception e){
