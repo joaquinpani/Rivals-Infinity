@@ -1,26 +1,53 @@
 # Rivals Infinity
 
-**Joaquin Maker** · Windows · Mod comunitario para Rivals of Aether
+**Joaquin Maker** · Windows · Beta 01 · [Descargas](https://github.com/joaquinpani/Rivals-Infinity/releases) · [Instalación](LEEME.md) · [Créditos](CREDITOS.md)
 
-Infinity explora una presentación más cinematográfica para los combates locales. El foco actual es visual y sonoro. Usa tu propia copia del juego y tus suscripciones de Steam Workshop.
+Infinity transforma la presentación de los combates locales de Rivals of Aether. Desde la selección del primer luchador hasta la cuenta atrás, la música, los retratos y las transiciones comparten una identidad visual. Esta primera beta se centra en imagen y sonido.
+
+![Transición de Infinity a la presentación de los luchadores](media/entrada.gif)
+
+## Elige cómo instalar
+
+Necesitas el Rivals of Aether original en Steam para Windows, PowerShell 7, Python 3.10 o posterior y al menos un luchador de Workshop descargado. Deja Steam abierto y el juego cerrado en modo ventana. Extrae el ZIP y abre **Instalar.cmd**. [Guía paso a paso](LEEME.md).
+
+| Descarga | Cuándo elegirla |
+| --- | --- |
+| [Ligera](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.1/Infinity-Ligero.zip) | Descarga los recursos al instalar. Si tienes Infinity Orbit, comprueba y reutiliza sus seis pistas. |
+| [Completa](https://github.com/joaquinpani/Rivals-Infinity/releases/download/v0.1.0-beta.1/Infinity-Completo.zip) | Incluye los recursos del mod. No depende del compañero ni necesita descargar otro paquete de Infinity. |
+| [Código fuente](https://github.com/joaquinpani/Rivals-Infinity/archive/refs/heads/main.zip) | Para estudiar el proyecto, compilarlo y contribuir. |
+
+Se genera una copia independiente. Los instaladores comprueban la versión antes de aplicar los cambios. Versión de referencia de Rivals para Windows **2.1.9.1**. Compatibilidad en línea, Steam Deck y otras versiones del juego sin validar. [Notificar un problema](https://github.com/joaquinpani/Rivals-Infinity/issues).
+
+## Del selector al combate
+
+| Selector de personajes | Elección de CPU |
+| --- | --- |
+| ![Galería de personajes](media/selector.png) | ![Menú de CPU](media/cpu.png) |
+| 50 casillas por página y navegación con teclado o mando. | Identificación por color y señales visuales de selección. |
+
+- **Música**. Un tema para el menú y dos arreglos de Versus con cuerdas, metales y bajos. Las entradas y los bucles están enlazados.
+- **Efectos**. Señales para seleccionar, cancelar, cambiar de página y abrir READY. La mezcla de Windows puede atenuar también efectos nativos si comparten sesión con la música.
+- **Presentación**. Portal de READY, carga, retratos, tres finales de sonido alternados y remate de la cuenta atrás con el símbolo Infinity.
+- **Workshop**. Los retratos y las siluetas de ejemplo se generan a partir de los archivos locales disponibles. Consulta [los mods y sus autores](CREDITOS.md).
+
+![Partida local de cuatro jugadores](media/combate.gif)
+
+[Ver captura de batalla](media/batalla.png) · [Ver transición del portal](media/portal.gif)
+
+Las capturas y los GIF proceden de sesiones de desarrollo y pueden diferir en algunos detalles de la beta. Los personajes mostrados no están incluidos.
+
+## Infinity Orbit
+
+![Compañero orbital animado](media/orbit.gif)
+
+Un compañero visual opcional con seis animaciones propias. Se prepara por separado para Steam Workshop. No instala programas ni altera archivos del equipo. [Archivos del compañero](workshop/Infinity) · [Cómo funciona](STEAM.md).
 
 ## Hecho con IA
 
-Este es un proyecto personal para aprender a usar inteligencia artificial y explorar qué se puede crear con ella. Lo comparto para enseñar el proceso y sus resultados. No representa mi trabajo manual ni debe tomarse como una muestra de lo que hago a mano.
+Soy **Joaquin Maker**. Hice este proyecto para aprender a utilizar la inteligencia artificial y descubrir qué es posible crear con ella. Comparto los resultados y el proceso como experimento de aprendizaje. Este proyecto no representa mi trabajo manual ni es una muestra de lo que hago a mano.
 
-## Qué cambia
-
-- Selector con 50 casillas por página, paginación animada, retratos locales y selección de CPU.
-- Identidad visual de Infinity, pantalla READY, transición al mapa y presentación de los luchadores con tres finales sonoros.
-- Música de menú y dos variantes orquestales de Versus, efectos de selección y cuenta atrás con el símbolo Infinity.
-- Compatibilidad prevista con teclado y mando en Windows. Los controles y la configuración dependen de la versión local del juego.
-
-## Desarrollo
-
-[Compilar y ejecutar pruebas](DESARROLLO.md) · [Integración con Steam](STEAM.md) · [Descargar fuentes](https://github.com/joaquinpani/Rivals-Infinity/archive/refs/heads/main.zip)
-
-El código propio se distribuye bajo [GNU GPL versión 3](LICENSE). El juego y los personajes de otros creadores pertenecen a sus respectivos titulares. Proyecto independiente, sin afiliación oficial.
+El [código propio](DESARROLLO.md) tiene licencia [GNU GPLv3](LICENSE). Proyecto independiente, sin afiliación oficial con los creadores de Rivals of Aether.
 
 ## Próximamente
 
-Modo historia previsto para enero de 2027, con fecha aproximada y sujeta al progreso del desarrollo.
+**Modo historia · Enero de 2027**, aproximadamente. La fecha puede cambiar según avance el desarrollo.

@@ -12,7 +12,7 @@ internal static class Infinity {
 
     static void CheckInstallation() {
         foreach (string file in new[] {"RivalsofAether.exe", "RoAPad_50.dll", "data.win",
-                                      "Nebula.bank", "audiogroup2.dat", "audiogroup3.dat"}) {
+                                      "splash.png", "Infinity.ico", "InfinityLogo.bgra", "Nebula.bank", "audiogroup2.dat", "audiogroup3.dat"}) {
             if (!File.Exists(Path.Combine(Game, file)))
                 throw new FileNotFoundException("La copia local de Infinity no está preparada. Falta " + file);
         }

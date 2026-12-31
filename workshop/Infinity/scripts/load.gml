@@ -1,0 +1,11 @@
+type = 1;
+pet_w = 28;
+can_switch_type = false;
+run_speed = 4;
+max_run_dist = 110;
+sprite_change_offset(sprite_get("idle"), 20, 22);
+sprite_change_offset(sprite_get("run"), 20, 22);
+sprite_change_offset(sprite_get("wait"), 20, 22);
+sprite_change_offset(sprite_get("taunt"), 20, 22);
+sprite_change_offset(sprite_get("turn"), 20, 22);
+sprite_change_offset(sprite_get("ledge"), 20, 22);
