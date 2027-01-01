@@ -1,12 +1,14 @@
 ![Rivals of Aether Infinity artwork](media/Rivals%20Infinity%20-%20Workshop%20Cover.png)
 
+### [▶ Watch the launch trailer on YouTube](https://www.youtube.com/watch?v=2nyj5qQEW_U)
+
+<a href="https://www.youtube.com/watch?v=2nyj5qQEW_U"><img src="https://img.youtube.com/vi/2nyj5qQEW_U/maxresdefault.jpg" alt="Watch the launch trailer on YouTube" width="650"></a>
+
 # Rivals Infinity
 
 A fan-made mod for local matches in Rivals of Aether. Bring your Steam Workshop fighters together in a paged roster, then head into battle with redesigned menus, music, sound effects and a new intro sequence.
 
 [Download](#download--installation) · [Features](#features) · [Gallery](#gallery) · [Credits](#credits--development)
-
-**Watch the launch trailer:** https://www.youtube.com/watch?v=2nyj5qQEW_U
 
 [Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080) · [All releases](https://github.com/joaquinpani/Rivals-Infinity/releases)
 
