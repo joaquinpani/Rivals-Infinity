@@ -1,3 +1,5 @@
+> **Please pause Orbit installation pending [security review](SECURITY.md).**
+
 # Installing Rivals Infinity on Windows
 
 Use the Steam edition of Rivals of Aether 2.1.9.1, 1.6 GB of free space, [Python 3.10+](https://www.python.org/downloads/windows/) and [PowerShell 7](https://github.com/PowerShell/PowerShell/releases). Both python and pwsh must be on PATH.

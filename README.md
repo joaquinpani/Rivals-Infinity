@@ -1,3 +1,6 @@
+> [!WARNING]
+> **Please pause Orbit installation.** Antivirus detections are under investigation. [Read the scan results and reporting instructions](SECURITY.md).
+
 ![Rivals of Aether Infinity artwork](media/Rivals%20Infinity%20-%20Workshop%20Cover.png)
 
 ### [▶ Watch the launch trailer on YouTube](https://www.youtube.com/watch?v=2nyj5qQEW_U)
@@ -16,7 +19,7 @@ A fan-made mod for local matches in Rivals of Aether. Bring your Steam Workshop 
 
 **The full mod requires a separate installation.** Subscribing to the Workshop item alone does not install the character selector, battle intros or music.
 
-**[Download Orbit for Windows](https://github.com/joaquinpani/Rivals-Infinity/releases/latest)** — the graphical installer offers full or light installation and can locate the game. For manual installation, extract the ZIP and run `Install.cmd` (called `Instalar.cmd` in beta 04) without Orbit.
+**Orbit 2.0 is under review.** The source includes an English interface, optional desktop shortcut and a circular setup menu. The previous public release uses Spanish.
 
 **Requirements:** Rivals of Aether 2.1.9.1 on Steam for Windows, 1.6 GB free, Python 3.10 or later, PowerShell 7 and at least one Workshop fighter. Keep Steam open and close Rivals after configuring it in windowed mode.
 

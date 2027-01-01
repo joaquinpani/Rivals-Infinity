@@ -1,3 +1,5 @@
+> **Please pause Orbit installation pending [security review](SECURITY.md).**
+
 # Steam Workshop
 
 [Infinity Lite](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080) is a Workshop stage. Subscribing alone does not install the complete Windows mod. Use [Orbit](README.md#download--installation) for the roster, battle intros and music.

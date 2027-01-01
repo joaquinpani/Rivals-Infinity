@@ -189,8 +189,8 @@ static void watchRoom() {
     }
 }
 bool inArena() {
-    // Playtest se dibuja dentro de Versus. El piso y las opciones CPU / Quit
-    // siguen visibles incluso cuando el luchador salta o cambia de animaci�n.
+    // Playtest runs inside Versus. The floor and CPU / Quit options
+    // remain visible through jumps and animation changes.
     int floorPixels = 0, letters = 0;
     for (int y = 475; y <= 485; y += 2)
         for (int x = 27; x < 223; x += 3) {
@@ -207,7 +207,7 @@ bool inArena() {
     return floorPixels > 145 && letters > 42;
 }
 bool cardPresent() {
-    // El bot�n de colores adicional aparece en la tarjeta de un luchador elegido.
+    // The selected fighter card shows an additional color button.
     int cyan = 0;
     for (int y = 495; y < 516; y++)
         for (int x = 127; x < 151; x++) {
@@ -432,7 +432,7 @@ void restore(Player &c, HWND win, const char *why) {
     refresh(win);
 }
 void reposition(Player &c) {
-    // El cursor se envuelve horizontalmente. Arriba se detiene, sin cambiar de column.
+    // Wrap horizontally and stop at the top without switching columns.
     ++c.tries;
     seq.clear();
     push(0x4100, 56, 5);
@@ -480,8 +480,8 @@ void arena(Player &c, HWND win, DWORD now, WORD edge) {
         c.gone = 0;
         return;
     }
-    // B jam�s cambia de estado. Solo el retorno de la tarjeta de jugador
-    // despu�s de Menu, o de una salida nativa ya confirmada, devuelve el control.
+    // B alone never changes state. Wait for the player card to return
+    // after Menu or a confirmed native exit before resuming control.
     bool ready = cardPresent();
     if ((c.menuAt && now - c.menuAt >= 80) || (ready && (c.seenArena || now - c.entered > 1600))) {
         if (++c.gone >= (c.menuAt ? 2 : 5)) {
@@ -660,8 +660,8 @@ void progress(Player &c, HWND win, XINPUT_GAMEPAD &p, WORD edge) {
             push(0, 6, 0);
             c.mode = VERIFY;
         } else if (c.mode == VERIFY) {
-            // Rivals puede ignorar A mientras carga los sprites de otro jugador.
-            // Esperar sin gastar reintentos y verificar de nuevo la row al continuar.
+            // Rivals may ignore A while loading another player’s sprites.
+            // Preserve retries during loading and recheck the row afterward.
             static DWORD lastConfirm = 0;
             if (lastConfirm && GetTickCount() - lastConfirm < 850) {
                 push(0, 6, 0);

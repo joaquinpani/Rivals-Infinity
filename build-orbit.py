@@ -11,4 +11,4 @@ with zipfile.ZipFile(out/'Orbit.zip','w',zipfile.ZIP_DEFLATED) as z:
     for f in files:z.write(f,f)
     z.write(pack,'Infinity-recursos.zip',compress_type=zipfile.ZIP_STORED)
 if '--pack' not in sys.argv:
-    subprocess.run([Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/codepage:65001','/target:winexe','/optimize+','/win32icon:media\\Infinity.ico','/resource:media\\rivals-infinity.png,logo','/resource:build\\Orbit.zip,pack','/reference:System.IO.Compression.dll','/reference:System.IO.Compression.FileSystem.dll','/reference:Microsoft.VisualBasic.dll','/out:build\\Orbit.exe','installer\\Orbit.cs'],check=True)
+    subprocess.run([Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/codepage:65001','/target:winexe','/optimize+','/win32icon:media\\Orbit.ico','/resource:media\\rivals-infinity.png,logo','/resource:build\\Orbit.zip,pack','/reference:System.IO.Compression.dll','/reference:System.IO.Compression.FileSystem.dll','/reference:Microsoft.VisualBasic.dll','/out:build\\Orbit.exe','installer\\Orbit.cs','installer\\Nebula.cs'],check=True)

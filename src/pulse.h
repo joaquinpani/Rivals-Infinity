@@ -8,7 +8,7 @@ constexpr int W = 960, H = 540;
 constexpr DWORD key = 0x010101;
 static HWND overlay, cinema;
 static DWORD *pix, born, last, press, armed, roll;
-// El selector usa 960 x 540. La banda evita la franja de deteccion en y=266.
+// The 960 x 540 selector avoids the detection strip at y=266.
 static bool returningFromMatch = false;
 static bool banner, held[4], click;
 static int count, slot[4], pick[4];
@@ -230,7 +230,7 @@ static void arm(HWND win, DWORD now) {
         armed = now;
     }
 }
-// Las tres luces del mapa aparecen a escala 1 o 2, segun el panel.
+// Stage lights appear at scale one or two depending on the panel.
 static bool map(HWND win) {
     if (!frame.capture(win, false, true))
         return false;

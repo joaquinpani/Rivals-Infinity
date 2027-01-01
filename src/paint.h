@@ -21,9 +21,9 @@ void loadRoster() {
     }
 }
 
-// El fondo de cada page se abre una vez. Sólo se invalidan las celdas afectadas.
+// Load each page once and invalidate only affected cells.
 static HDC baseDC, menuDC;
-// Misma geometría lógica que el juego, a resolución nativa de 1080p.
+// Match game geometry at native 1080p resolution.
 static HDC canvasHD(HDC parent) {
     HDC ctx = CreateCompatibleDC(parent);
     SetMapMode(ctx, MM_ANISOTROPIC);
@@ -287,7 +287,7 @@ static void badge(RECT box, int slot, int count, int n) {
     Polygon(menuDC, tab, 4);
     SelectObject(menuDC, old);
     SelectObject(menuDC, pen);
-    // Letras de píxeles para mantener el contraste incluso a escala 1.
+    // Pixel lettering keeps contrast at scale one.
     const int digits[][7] = {
         {2, 6, 2, 2, 2, 2, 7}, {7, 1, 1, 7, 4, 4, 7}, {7, 1, 1, 7, 1, 1, 7}, {5, 5, 5, 7, 1, 1, 1}};
     const int left[] = {14, 9, 9, 14, 8, 8, 8}, cpu[] = {7, 8, 8, 8, 8, 8, 7};

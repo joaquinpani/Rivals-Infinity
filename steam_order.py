@@ -21,6 +21,7 @@ def active_file():
     return STEAM/'userdata'/str(uid)/'ugc'/'383980_subscriptions.vdf'
 
 def read_order(file):
+    import sys
     if not file.is_file():raise ValueError('Steam subscription list missing. Sign in, download a fighter and launch Rivals once.')
     data=file.read_text(encoding='utf-8-sig')
     if not re.search(r'"appid"\s*"383980"',data):raise ValueError('Unsupported subscription file')
@@ -31,7 +32,9 @@ def read_order(file):
         if not id.isdigit() or fields.get('disabled_locally','0')!='0':continue
         if id=='3867554080':continue  # Infinity Lite is a stage, never a fighter.
         ini=ROOT/id/'config.ini'
-        if not ini.is_file():raise ValueError(f'Steam item {id} is missing config.ini. Wait for downloads or check the subscription.')
+        if not ini.is_file():
+            print(f'Skipped Workshop item {id}: config.ini missing. Check Steam downloads.',file=sys.stderr)
+            continue
         text=ini.read_text(encoding='utf-8-sig',errors='replace')
         section=re.search(r'(?ims)^\[general\]\s*(.*?)(?=^\[|\Z)',text)
         if not section:raise ValueError('Missing general section')

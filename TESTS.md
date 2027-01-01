@@ -1,5 +1,11 @@
 # Local testing
 
+## Orbit 2.0 candidate
+
+The English setup engine completed a temporary full installation with 107 fighters across three pages. The circular menu opened, Full mode reached Ready, and both layouts rendered. All 1,024 icon scores matched. Run `python -m unittest discover -s tests` to check that an unavailable subscription before a valid fighter does not stop roster generation.
+
+Gameplay, desktop shortcut placement, uninstall and a clean second PC remain unverified. See [the security notice](SECURITY.md) before considering installation.
+
 ## Orbit 1.2.0
 
 Local Lite stage files with and without the texture ZIP produced the same seven verified files as full setup. The roster contained 107 fighters across three pages. Steam delivery on another machine remains unverified.
