@@ -15,3 +15,9 @@ On Windows x64, download [Infinity-recursos.zip](https://github.com/joaquinpani/
 installer/Orbit.cs hosts the interface. orbit.py checks the game and roster. installer/recursos.json lists the package contents and installer/reuse.json identifies reusable assets. Light mode never imports previous executables or scripts.
 
 For manual packages, put Infinity-recursos.zip in a folder named publicar beside the repository and run `python package.py`. Never share installed game files.
+
+## Portal interface
+
+The menu uses media/portal-orbit.gif. Regenerate it with Python, NumPy and Pillow by running `python installer/render_portal.py` from the repository root. The animation uses 64 frames at 40 ms each. The flight scene runs until setup finishes. The optional shortcut effect asks Windows for the newly created desktop icon position and falls back to the screen center when unavailable.
+
+Default allows either installation mode. Selecting English explicitly requires Full to avoid reusing older textures. English is the only bundled language.
