@@ -30,7 +30,10 @@ partial class Orbit:Form {
  var l=new Label{Text=s,Location=new Point(x,y),Size=new Size(w,h),ForeColor=c,Font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel),TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true};Controls.Add(l);return l;}
  Button Btn(string s,int x,int y,int w,int h,Color c){
  var b=new OrbitButton{Accent=c==mint,Text=s,Location=new Point(x,y),Size=new Size(w,h),FlatStyle=FlatStyle.Flat,BackColor=c,ForeColor=c==mint?BackColor:Color.White,Font=new Font("Segoe UI",15,FontStyle.Bold,GraphicsUnit.Pixel),Cursor=Cursors.Hand};
- b.FlatAppearance.BorderSize=0;Controls.Add(b);return b;}
+ b.FlatAppearance.BorderSize=0;
+ b.MouseEnter+=(sender,e)=>{if(!changing&&!busy&&b.Enabled)Cue("hover");};
+ b.Click+=(sender,e)=>{if(b!=audioToggle)Cue("click");};
+ Controls.Add(b);return b;}
  void Paths(){
   orig.Text=source.Length==0?"Select the Rivals of Aether folder":ShortPath(source);
   dest.Text=ShortPath(game);
@@ -64,12 +67,21 @@ partial class Orbit:Form {
     if(File.Exists(Path.Combine(d,"Versus50","Nebula.bank"))){previous=d;break;}
    }
   }
-  if(Owned() && File.Exists(Path.Combine(game,"preparar50.py"))){
-   previous=game;
-   game=Path.Combine(home,"2.0","Rivals Infinity");
-  }
   Text="Orbit  ·  Rivals Infinity"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   SetupSurface();
+  SetupSound();
+  var existing=Btn("Already installed?",151,161,198,34,surface);
+  startPage.Height=205;startPage.Controls.Add(existing);
+  existing.Click+=async(sender,e)=>{
+   if(busy||changing)return;
+   using(var dlg=new OpenFileDialog{Title="Select your existing Infinity launcher",Filter="Infinity launcher|Infinity.exe;Rivals of Aether Infinity.exe",CheckFileExists=true}){
+    if(dlg.ShowDialog(this)!=DialogResult.OK)return;
+    string name=Path.GetFileName(dlg.FileName);
+    if(!String.Equals(name,"Infinity.exe",StringComparison.OrdinalIgnoreCase)&&!String.Equals(name,"Rivals of Aether Infinity.exe",StringComparison.OrdinalIgnoreCase))return;
+    busy=true;startPage.Enabled=false;
+    try{await CreateLink(dlg.FileName);}finally{startPage.Enabled=true;busy=false;}
+   }
+  };
   Paths();
   chooseBase.Click+=async(s,e)=>{
    string d=Pick("Select the original Steam folder containing RivalsofAether.exe",source);
@@ -96,6 +108,11 @@ partial class Orbit:Form {
  if(Playing())return;
  if(Owned()){if(File.Exists(exe))Process.Start(new ProcessStartInfo(exe){WorkingDirectory=game});return;}
  await BeginFlight();if(!IsDisposed)await Run(true);};
+ repair.Click+=async(s,e)=>{
+  if(!Owned()||!File.Exists(exe)||busy)return;
+  busy=true;UpdateUI();
+  try{await CreateLink();}finally{busy=false;UpdateUI();}
+ };
  remove.Click+=(s,e)=>{
  if(Playing()||!Owned())return;
  if(MessageBox.Show("Only this folder and its contents will move to the Recycle Bin:\n\n"+game+"\n\nUninstall Infinity?","Orbit",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
@@ -106,6 +123,7 @@ partial class Orbit:Form {
  bool installed=Owned(),conflict=Directory.Exists(game)&&!installed;
  primary.Text=installed?"Play":"Install Infinity";primary.Enabled=!busy&&ok&&!conflict&&(installed?File.Exists(exe):!light||Directory.Exists(previous));
  shortcut.Enabled=!busy&&!installed;back.Enabled=!busy;chooseDest.Enabled=chooseOld.Enabled=!busy&&!installed;chooseBase.Enabled=!busy;shortcut.Visible=!installed;back.Visible=!installed;remove.Visible=installed&&!flying;remove.Enabled=!busy&&installed;refresh.Enabled=!busy;
+ repair.Visible=installed&&!flying;repair.Enabled=!busy&&installed&&File.Exists(exe);
  state.Text=conflict?"Existing folder protected":installed?"Installed":ok?"Ready to install":"Waiting for checks";}
  string Python(string args){
  var start=new ProcessStartInfo("python.exe","-X utf8 "+args){WorkingDirectory=temp,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8};
@@ -132,14 +150,14 @@ partial class Orbit:Form {
  }
  }
  catch(Exception e){
-  if(install)RestoreRoutes();
+  if(install){RestoreRoutes();Music(.36);audioToggle.Show();}
   steam.Text="Check paths and requirements";
   if(source.Length==0)steam.Text="Browse to your Steam game folder";
   MessageBox.Show(e.Message,"Orbit",MessageBoxButtons.OK,MessageBoxIcon.Warning);
  }
   if(install && ok){
    await FinishFlight();
-   if(shortcut.Checked)await CreateLink();
+   if(shortcut.Checked)await CreateLink();else Cue("ready");
    busy=false;Close();
   }else{Paths();busy=false;UpdateUI();}
  }

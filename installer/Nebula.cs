@@ -14,7 +14,7 @@ partial class Orbit {
  readonly Image portal=Image.FromStream(Data("portal"));
  readonly Panel startPage=new Panel(),pathsPage=new Panel();
  OrbitButton shortcut;
- Button back;
+ Button back,repair;
  bool flying,changing;
 
  Point drag;
@@ -60,7 +60,9 @@ partial class Orbit {
   steam=Txt("",18,224,252,24,14,muted,false);
   state=Txt("",270,224,212,24,14,mint,false);state.TextAlign=ContentAlignment.MiddleRight;
   primary=Btn("Install Infinity",96,270,306,51,mint);
-  remove=Btn("Uninstall",174,333,150,35,surface);
+  remove=Btn("Uninstall",278,328,143,35,surface);
+  repair=Btn("Restore shortcut",72,328,190,35,surface);
+  repair.Visible=false;
   shortcut=(OrbitButton)Btn("✓   Desktop shortcut",157,331,184,34,surface);
   shortcut.Checked=true;
   shortcut.Click+=(s,e)=>{
@@ -68,7 +70,7 @@ partial class Orbit {
    shortcut.Text=shortcut.Checked?"✓   Desktop shortcut":"○   Desktop shortcut";
    shortcut.Invalidate();
   };
-  pathsPage.Controls.AddRange(new Control[]{back,refresh,orig,dest,prior,chooseBase,chooseDest,chooseOld,steam,state,primary,remove,shortcut,oldLabel,
+  pathsPage.Controls.AddRange(new Control[]{back,refresh,orig,dest,prior,chooseBase,chooseDest,chooseOld,steam,state,primary,remove,repair,shortcut,oldLabel,
    Txt("RIVALS OF AETHER",18,49,280,21,12,mint,true),Txt("INSTALL TO",18,110,280,21,12,mint,true)});
   MouseDown+=(s,e)=>drag=e.Location;
   MouseMove+=(s,e)=>{if(e.Button==MouseButtons.Left)Location=new Point(Left+e.X-drag.X,Top+e.Y-drag.Y);};
@@ -94,7 +96,7 @@ partial class Orbit {
   }
  }
  async Task OpenPortal(){
-  changing=true;clock.Start();
+  changing=true;clock.Start();Cue("galaxy");Cue("open");
   await Animate(1250,t=>{Clip(t);Opacity=t;});
   await Animate(1550,t=>{diskAlpha=1-t;logoAlpha=t;});
   await Task.Delay(730);
@@ -102,9 +104,11 @@ partial class Orbit {
   diskScale=1;diskY=184;
   await Animate(940,t=>{diskAlpha=t;titleAlpha=t;});
   if(!IsDisposed&&!Owned())await FadePage(startPage,true,440);
+  if(!IsDisposed)audioToggle.Show();
   changing=false;
  }
  async Task Swap(bool forward){
+  Cue("shift");
   changing=true;
   if(startPage.Visible||pathsPage.Visible)await FadePage(forward?startPage:pathsPage,false,310);
   await Animate(620,t=>{
@@ -128,10 +132,11 @@ partial class Orbit {
   prior.Visible=chooseOld.Visible=oldLabel.Visible=light;
   shortcut.Visible=!Owned();back.Visible=!Owned();
   int offset=light?0:52;
-  state.Top=steam.Top=224-offset;primary.Top=270-offset;shortcut.Top=remove.Top=331-offset;
+  state.Top=steam.Top=224-offset;primary.Top=270-offset;shortcut.Top=remove.Top=repair.Top=325-offset;
  }
  async Task BeginFlight(){
   changing=true;
+  audioToggle.Hide();Cue("flight");Music(.23);
   await FadePage(pathsPage,false,460);
   await Animate(650,t=>{diskY=99+228*t;diskScale=.46f+.85f*t;});
   await Animate(950,t=>{diskScale=1.31f+6*t*t*t;diskAlpha=Math.Min(1,3*(1-t));});
@@ -140,7 +145,7 @@ partial class Orbit {
  async Task FinishFlight(){
   int wait=3000-(int)flight.ElapsedMilliseconds;
   if(wait>0)await Task.Delay(wait);
-  await Animate(870,t=>{Clip(1-t);Opacity=Math.Min(1,(1-t)*4);});
+  await Animate(870,t=>{Clip(1-t);Opacity=Math.Min(1,(1-t)*4);Music(.23*(1-t));});
  }
  static void Caption(Graphics g,string text,float y,float size,Color ink){
   using(var font=new Font("Segoe UI",size,FontStyle.Bold,GraphicsUnit.Pixel))
@@ -297,6 +302,7 @@ partial class Orbit {
    };
    flash.Show(this);
    await Animate(570,t=>{progress=t*.47f;flash.Opacity=t;flash.Refresh();});
+   Cue("ready");
    if(create!=null){
     create();
     var lookup=Task.Run(()=>{for(int i=0;i<8;i++){
@@ -310,19 +316,34 @@ partial class Orbit {
    await Animate(1050,t=>{progress=.47f+t*.53f;flash.Opacity=1-t*t;flash.Refresh();});
   }
  }
- async Task CreateLink(){
+ async Task CreateLink(string selected=null){
+  string launcher=selected??exe;
+  if(!File.Exists(launcher)){MessageBox.Show("Launcher missing.","Orbit");return;}
   string desktop=Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
   string link=Path.Combine(desktop,"Rivals Infinity.lnk");
-  if(File.Exists(link))return;
+
   try{
 
    if(IsDisposed)return;
    dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
    dynamic item=shell.CreateShortcut(link);
-   item.TargetPath=exe;item.WorkingDirectory=game;item.IconLocation=exe+",0";
+   if(File.Exists(link)){
+    string target=item.TargetPath;
+    if(!String.Equals(target,launcher,StringComparison.OrdinalIgnoreCase) &&
+       !String.Equals((string)item.Description,"Rivals Infinity",StringComparison.Ordinal)){
+     link=Path.Combine(desktop,"Rivals Infinity (Orbit).lnk");
+     item=shell.CreateShortcut(link);
+     if(File.Exists(link)&&!String.Equals((string)item.TargetPath,launcher,StringComparison.OrdinalIgnoreCase))
+      throw new IOException("A different shortcut already uses this name.");
+    }else if(!String.Equals(target,launcher,StringComparison.OrdinalIgnoreCase)&&File.Exists(target)){
+     if(MessageBox.Show("Point your existing shortcut at this installation?","Orbit",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+    }
+   }
+   item.Arguments="";
+   item.TargetPath=launcher;item.WorkingDirectory=selected==null?game:Path.GetDirectoryName(launcher);item.IconLocation=launcher+",0";
    item.Description="Rivals Infinity";
    await Spark(()=>item.Save());
-   if(!File.Exists(link))throw new IOException("Windows did not save the link.");
+   if(!File.Exists(link)||!String.Equals((string)shell.CreateShortcut(link).TargetPath,launcher,StringComparison.OrdinalIgnoreCase))throw new IOException("Windows did not save the link.");
 
   }catch(Exception err){MessageBox.Show("Installed. Could not create shortcut. "+err.Message,"Orbit");}
  }

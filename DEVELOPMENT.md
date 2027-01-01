@@ -21,3 +21,9 @@ For manual packages, put Infinity-recursos.zip in a folder named publicar beside
 The menu uses media/portal-orbit.gif. Regenerate it with Python, NumPy and Pillow by running `python installer/render_portal.py` from the repository root. The animation uses 64 frames at 40 ms each. The flight scene runs until setup finishes. The optional shortcut effect asks Windows for the newly created desktop icon position and uses an estimated free primary desktop cell until Explorer reports the final position.
 
 Default and English both support Full and Lite. English is the only bundled language. Auto-detect reads Steam library manifests and looks for the Infinity Workshop item.
+
+## Existing installations and audio
+
+For Orbit-managed installations, Restore shortcut recreates the desktop link without reinstalling. For an older manual copy, Already installed? lets you choose the existing Infinity launcher. Keep the launcher in place. The shortcut points to it.
+
+Sound on/off controls only Orbit. Original ambient music and interface sounds were generated with Sound and edited for timing and looping. The files in media/audio are embedded at build time. The preview simulates installation and does not modify shortcuts.
