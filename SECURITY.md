@@ -12,58 +12,28 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\Orbit.exe
 
 A matching SHA-256 identifies the bytes, not their safety. Orbit is not Authenticode-signed. If reporting an alert, include the detection label, product, date, filename, and hash if already available; redact personal directories and account information. Do not upload your installed game or private logs.
 
-## Orbit 2.0.2 — new build
+## Orbit 2.0.2 — current security report
 
 SHA-256: `d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf`
 
-[Check this exact file on VirusTotal](https://www.virustotal.com/gui/file/d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf). No scan result is established here. The 2.0.1 and 2.0.0 reports below are historical, not results for 2.0.2.
+**6 of 69 security vendors flagged Orbit 2.0.2 as malicious.** Scan completed January 1, 2027. Microsoft reported `Undetected` for this exact build. [View the complete live VirusTotal report](https://www.virustotal.com/gui/file/d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf).
 
-## Historical reports: exact files, not guesses
+![VirusTotal report for Orbit 2.0.2: six detections](https://github.com/user-attachments/assets/8ac78379-5590-4de7-bc86-55522399b409)
 
-### Orbit 2.0.1 — 7/70
+The six current vendor verdicts are:
 
-SHA-256: `a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543`
+- **Arctic Wolf — `Unsafe`.** General risk classification.
+- **Bkav Pro — `W32.Malware.C115A208`.** Vendor-specific malware identifier.
+- **MaxSecure — `Trojan.Malware.300983.susgen`.** Trojan classification; the detection rule is not disclosed.
+- **SecureAge — `Malicious`.** General classification.
+- **Tamiza — `ML:MSIL/Generic.T5`.** Generic machine-learning classification of managed code.
+- **Trapmine — `Malicious.high.ml.score`.** Vendor-specific model score.
 
-[Original VirusTotal report](https://www.virustotal.com/gui/file/a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543)
-
-![7 of 70 engines flagged the 2.0.1 file](media/virustotal-2.0.1.jpg)
-
-The screenshot recorded January 1, 2027 shows these seven vendor verdicts:
-
-- **Arctic Wolf — `Unsafe`.** General risk classification; it gives no specific behavior.
-- **Bkav Pro — `W32.Malware.3D3AA904`.** Windows malware label with the vendor's own identifier. It does not identify a code location.
-- **CrowdStrike Falcon — `Win/malicious_confidence_60% (D)`.** An internal confidence score, not a measured probability that your computer will be infected.
-- **MaxSecure — `Trojan.Malware.300983.susgen`.** Trojan classification with a vendor-specific identifier; the report gives no underlying rule.
-- **SecureAge — `Malicious`.** General classification without an associated source line.
-- **Tamiza — `ML:MSIL/Generic.T5`.** Generic machine-learning label referencing .NET intermediate language (MSIL).
-- **Trapmine — `Malicious.high.ml.score`.** High model score, with no particular code location identified.
-
-### Orbit 2.0.0, four-track build — 8/67
-
-SHA-256: `044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734`
-
-[Original VirusTotal report](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734)
-
-![8 of 67 engines flagged the four-track 2.0.0 file](media/virustotal-2.0.0-four-tracks.jpg)
-
-The scan recorded January 1, 2027 at 18:36 UTC contains eight flags:
-
-1. **Arctic Wolf — `Unsafe`.** An overall risk label. It does not tell us whether the installer, game-copy operation, bundled dependency or another feature was involved.
-2. **Bkav Pro — `W32.Malware.1B700EFD`.** A proprietary Windows detection. The identifier does not establish a particular behavior or responsible instruction.
-3. **CrowdStrike Falcon — `Win/malicious_confidence_70% (D)`.** Vendor-specific confidence classification. The report cannot be converted into an infection likelihood or assigned to a particular method.
-4. **MaxSecure — `Trojan.Malware.300983.susgen`.** A classification as a Trojan. No detection-rule details are provided.
-5. **Microsoft — `Trojan:Win32/Wacatac.B!ml`.** Microsoft's label specifies a Trojan classification, Windows platform and Wacatac family. The ML suffix denotes a machine-learning classification. [Microsoft malware naming](https://learn.microsoft.com/en-us/unified-secops/malware-naming).
-6. **SecureAge — `Malicious`.** General verdict. The report does not attribute the verdict to a source-code operation.
-7. **Tamiza — `ML:MSIL/Generic.T5`.** Generic ML classification referencing managed .NET code. It does not establish which assembly or instructions triggered the verdict.
-8. **Trapmine — `Malicious.high.ml.score`.** High score from the vendor's classification model; no source attribution is present.
-
-The two reports are different builds. One player also reported Defender's `Trojan:Win32/Bearfoos.A!ml`, but did not provide the executable hash, so we cannot determine which build was flagged. A local Defender check of the four-track file did not find threats. These observations are not proof that it is safe or that any vendor has made a mistake. [Why local and VirusTotal results can differ](https://docs.virustotal.com/docs/antivirus-verdict-differs).
-
-Earlier builds: [2.0.0 — 10/69](https://www.virustotal.com/gui/file/415ab809dbcdea1119d199f72d7ed79b5acc4073f831000992558d0cbc4012f1) and [1.2.0 — 7/69](https://www.virustotal.com/gui/file/ecdb5c3f6623bf8bc392cc1a245e7221513a5f727c85e7a67db87c81bf520cec).
+These labels are warnings, not six independently verified infections. They do not attribute the verdict to a source instruction. Earlier scans were for different builds and are preserved in the repository history; this page displays the current build only. A player previously reported Defender's `Trojan:Win32/Bearfoos.A!ml` without an executable hash, so we cannot associate that report with this particular release. No vendor has confirmed that its current verdict is a false positive. [Why local and VirusTotal results can differ](https://docs.virustotal.com/docs/antivirus-verdict-differs).
 
 ## What the code actually does
 
-This section documents the published 2.0.2 source. It explains legitimate operations that may be examined by an antivirus reviewer; it does **not** assign any verdict to a specific instruction without the vendor's evidence. The eight historical detections do not disclose their actual triggering rules.
+This section documents the published 2.0.2 source. It explains legitimate operations that may be examined by an antivirus reviewer; it does **not** assign any verdict to a specific instruction without the vendor's evidence. The six current detections do not disclose their actual triggering rules.
 
 ### 1. Steam discovery and Workshop subscriptions
 [paths50.py](paths50.py#L17-L34) locates Steam and its game libraries. [steam_order.py](steam_order.py#L17-L51) uses the active Steam account identifier to find local subscription metadata. This is necessary so players can use any downloaded Workshop fighters instead of a hardcoded list. The catalog stores fighter IDs, names and ordering. Source image paths are used during local processing; do not post these paths in bug reports.
@@ -89,7 +59,7 @@ This section documents the published 2.0.2 source. It explains legitimate operat
 
 The earlier local review compared all 150 inspected installer method instruction sequences to the locally rebuilt version, four tracks and 27 embedded resources, and the control library. The 2.0.1 test suite passed 20 tests; the 2.0.2 working build also passed the temporary installation test with 107 fighters and preserved the 175 original Steam file hashes. See [TESTS.md](TESTS.md). The [historical behavior report](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734/behavior) showed startup and temporary audio files but did not verify a complete installation or game session.
 
-The new binary's result cannot be inferred from either historical scan. Open source, local tests and hash comparisons all help with review but cannot guarantee the absence of malicious or vulnerable behavior.
+The current scan is for the exact 2.0.2 binary; its result is not a guarantee of safety. Open source, local tests and hash comparisons all help with review but cannot guarantee the absence of malicious or vulnerable behavior.
 
 ## Vendor review and responsible reporting
 
