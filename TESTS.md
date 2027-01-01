@@ -1,31 +1,23 @@
-# Pruebas de Orbit 2.0.1
+# Orbit verification
 
-Se probó el instalador cuya huella empieza por `a2ab91de` en Windows 11 Home. La [huella completa](SECURITY.md) identifica la compilación. Las pruebas de funcionamiento no sustituyen el análisis antivirus.
+## 2.0.2 verified build
 
-## Instalación completa en una carpeta temporal
+The distributed build SHA-256 is d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf. A fresh compilation passed all 20 automated tests and the complete temporary installation again (107 fighters, 209 entries, 175 original Steam hashes intact). The installer assembly reports version 2.0.2.0.
 
-Se cargó el ejecutable compilado y se invocaron directamente sus métodos de extracción y verificación de intérpretes. Con los scripts del paquete se ejecutaron la búsqueda del juego, la comprobación previa y la instalación completa. Se omitieron los clics de la interfaz.
+On Windows 11 the existing desktop shortcut previously failed because the control DLL attempted to open its log with the invalid mode `to`. After correcting this to append mode, a real desktop shortcut launch was verified twice; the installed launcher and DLL hashes matched the working build. The game responded and the overlay logged that it was ready. The launcher now provides messages for an abnormal game exit or an already-active instance.
 
-| Comprobación | Resultado |
-|---|---|
-| Archivos originales de Steam | 175 huellas coincidieron con el manifiesto antes y después |
-| Catálogo real de Workshop | 107 luchadores, tres páginas |
-| Copia temporal | 209 entradas entre archivos y carpetas |
-| Comprobación del lanzador | Infinity.exe --check finalizó correctamente |
-| Pruebas de Python y C# | 20 superadas, sin omisiones |
-| Comparación de iconos en C++ | 1.024 puntuaciones idénticas |
+- The native Browse dialog opened and exposed its address bar and Select folder/Cancel controls.
+- Uninstall was absent on the new-installation route and present in the managed-installation screen; the portal flow was captured in the walkthrough.
+- All 20 automated tests passed in the 2.0.2 working checkout. A complete temporary installation recognized 107 local Workshop fighters; the launcher integrity check succeeded, and 175 original Steam file hashes matched before and after.
+- Earlier 2.0.1 testing also passed 1,024 icon-score comparisons and handled three damaged optional PNG color profiles in temporary copies without editing the originals.
 
-Tres imágenes de un personaje tenían dañado el perfil opcional de color. La prueba inicial se detuvo. Tras omitir ese bloque en la copia temporal, se completó la instalación. No se editaron las imágenes de Workshop.
+An uninterrupted full match, real Lite installation on another PC, every possible Workshop combination, and independent antivirus review remain unverified. Tests do not prove the absence of malicious code or vulnerabilities. See [SECURITY.md](SECURITY.md).
 
-Quedaron fuera de esta prueba una partida completa, la interacción gráfica, la creación real del acceso directo, la papelera, el modo Lite y un segundo equipo. El compilador avisó sobre la función obsoleta XInputEnable.
-
-## Repetir las pruebas automatizadas
-
-Desde una copia del proyecto con las [herramientas de compilación](DEVELOPMENT.md), ejecuta en PowerShell lo siguiente.
+## Repeat automated tests
 
 ```powershell
 .\build.cmd test
 python -I -S -B -c "import sys,unittest;sys.path.append('.');unittest.main(module=None,argv=['tests','discover','-s','tests','-v'])"
 ```
 
-La batería usa datos temporales, simula la descarga de respaldo y ejecuta el generador de PowerShell con imágenes de prueba. Comprueba la integridad de PNG, el manejo de enlaces y respaldos, los cambios de suscripción y la validación de paquetes. La instalación completa descrita arriba fue una prueba adicional con Steam.
+The suite uses temporary data, simulates a fallback resource download, checks archive and PNG validation, linked folders and backups, changes to subscriptions, and runs the PowerShell portrait generation with test images. The complete installation and desktop shortcut launch described above are separate local checks.

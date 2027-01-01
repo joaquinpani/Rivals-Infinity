@@ -10,7 +10,7 @@
 using namespace std;
 void info(const char *fmt, ...) {
     FILE *file = nullptr;
-    if (fopen_s(&file, "versus50.log", "to") == 0) {
+    if (fopen_s(&file, "versus50.log", "a") == 0) {
         fprintf(file, "%u ", GetTickCount());
         va_list ap;
         va_start(ap, fmt);

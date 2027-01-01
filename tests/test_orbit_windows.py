@@ -97,6 +97,6 @@ class Checks {
                             '/out:' + str(exe), *refs, '/r:System.IO.Compression.dll',
                             '/r:System.IO.Compression.FileSystem.dll','/r:Microsoft.VisualBasic.dll',
                             source,'Infinity.cs', *[Path('installer') / (n+'.cs') for n in
-                            ('Orbit','Nebula','Surface','Audio','RuntimeTrust','Title')]],
+                            ('Orbit','Nebula','Surface','Audio','RuntimeTrust','FolderPicker','Title')]],
                            cwd=Path(__file__).resolve().parents[1], check=True)
             subprocess.run([exe,root], check=True)

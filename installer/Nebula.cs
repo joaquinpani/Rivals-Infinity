@@ -58,8 +58,13 @@ partial class Orbit {
   steam=Txt("",18,224,252,24,14,muted,false);
   state=Txt("",270,224,212,24,14,mint,false);state.TextAlign=ContentAlignment.MiddleRight;
   primary=Btn("Install Infinity",96,270,306,51,mint);
-  remove=Btn("Uninstall",251,551,152,37,surface);remove.Hide();
-  repair=Btn("Restore shortcut",154,328,190,35,surface);
+  homeRemove=Btn("Uninstall",273,164,160,36,surface);
+  startPage.Controls.Add(homeRemove);
+  remove=Btn("Uninstall",272,273,144,35,surface);
+  pathsPage.Controls.Add(remove);
+  remove.Hide();
+  ((OrbitButton)homeRemove).Removal=((OrbitButton)remove).Removal=true;
+  repair=Btn("Restore shortcut",82,328,178,35,surface);
   repair.Visible=false;
   shortcut=(OrbitButton)Btn("✓   Desktop shortcut",157,331,184,34,surface);
   shortcut.Checked=true;
@@ -153,7 +158,7 @@ partial class Orbit {
   diskScale=1;diskY=184;
   await Animate(700,t=>{diskAlpha=t;titleAlpha=t;});
   if(!IsDisposed&&!Owned())await FadePage(startPage,true,420);
-  changing=false;if(!IsDisposed)remove.Show();
+  changing=false;
  }
  async Task Swap(bool forward){
 
@@ -180,11 +185,11 @@ partial class Orbit {
   prior.Visible=chooseOld.Visible=oldLabel.Visible=light;
   shortcut.Visible=!Owned();back.Visible=!Owned();
   int offset=light?0:52;
-  state.Top=steam.Top=224-offset;primary.Top=270-offset;shortcut.Top=repair.Top=325-offset;
+  state.Top=steam.Top=224-offset;primary.Top=270-offset;shortcut.Top=repair.Top=remove.Top=325-offset;
  }
  async Task BeginFlight(){
   changing=true;
-  remove.Hide();Music(0);Cue("galaxy");
+  Music(0);Cue("galaxy");
   await FadePage(pathsPage,false,460);
   Cue("flight");flight.Restart();
   await Animate(710,t=>{diskY=99+228*t;diskScale=.46f+.77f*t;MenuMusic(Ambience*(1-t));Music((Ambience+.17)*t);});

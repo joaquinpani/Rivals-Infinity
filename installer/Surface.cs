@@ -40,7 +40,7 @@ partial class Orbit {
   return path;
  }
  class OrbitButton:Button {
-  public bool Accent;
+  public bool Accent,Removal;
   public bool Checked;
 
   bool over,pressed;
@@ -58,6 +58,7 @@ partial class Orbit {
    using(var mask=Pill(0,0,Width,Height))g.SetClip(mask);
    var top=Accent?Color.FromArgb(230,205,255):Color.FromArgb(72,49,121);
    var end=Accent?Color.FromArgb(162,124,249):Color.FromArgb(28,18,60);
+   if(Removal){top=Color.FromArgb(94,38,75);end=Color.FromArgb(46,19,49);}
    using(var bg=new LinearGradientBrush(ClientRectangle,top,end,72f))g.FillRectangle(bg,ClientRectangle);
    using(var line=new Pen(Color.FromArgb(23,255,255,255),1)){
     for(int i=0;i<9;i++)g.DrawBezier(line,-4,Height-i*2,Width*.36f,Height*.4f-i*2,Width*.64f,Height*1.5f-i*2,Width+5,Height*.2f-i*2);
@@ -67,7 +68,7 @@ partial class Orbit {
     for(int i=0;i<Width/6;i++){int x=random.Next(Width),y=random.Next(Height);if(y<9||y>Height-10||x<21||x>Width-21)g.FillEllipse(star,x,y,1.6f,1.6f);}
    if(over||pressed)using(var tint=new SolidBrush(pressed?Color.FromArgb(48,0,0,0):Color.FromArgb(39,255,255,255)))g.FillRectangle(tint,ClientRectangle);
    using(var shape=Pill(1,1,Width-2,Height-2))
-   using(var edge=new Pen(over||Focused?Color.White:Color.FromArgb(145,208,179,255),1.3f))g.DrawPath(edge,shape);
+   using(var edge=new Pen(over||Focused?Color.White:Removal?Color.FromArgb(238,139,175):Color.FromArgb(145,208,179,255),1.3f))g.DrawPath(edge,shape);
    TextRenderer.DrawText(g,Text,Font,ClientRectangle,Enabled?(Accent?Color.FromArgb(26,10,54):Color.White):Color.Silver,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
   }
  }

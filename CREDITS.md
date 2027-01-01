@@ -1,27 +1,27 @@
-# Créditos y recursos
+# Credits and resources
 
-[Joaquín Pani (Joaquín Maker) · JM Studios](README.md#créditos) dirigió el proyecto, seleccionó los cambios y probó Infinity. Se utilizaron herramientas de inteligencia artificial durante el desarrollo. [Aether Studios](https://store.steampowered.com/app/383980/Rivals_of_Aether/) desarrolló y publicó Rivals of Aether. Este proyecto independiente no cuenta con su patrocinio.
+[Joaquín Pani (Joaquín Maker), JM Studios](README.md#credits), directed the project, selected the changes and tested Infinity. AI tools were used during development. [Aether Studios](https://store.steampowered.com/app/383980/Rivals_of_Aether/) developed and published Rivals of Aether. This independent project is not sponsored or endorsed by Aether Studios.
 
-El código original de Infinity se distribuye bajo la [GPLv3](LICENSE). Los personajes, las marcas, los gráficos, la música y las creaciones de la comunidad pertenecen a sus respectivos titulares. Una suscripción de Workshop no concede permiso para redistribuir ese contenido.
+Infinity's original code is distributed under [GPLv3](LICENSE). Characters, trademarks, graphics, music and community creations belong to their respective owners. A Workshop subscription does not grant redistribution rights.
 
-## Siluetas opcionales de la pantalla de título
+## Optional title-screen silhouettes
 
-Infinity genera las siluetas en tu PC a partir de las suscripciones disponibles. Los créditos proceden de los datos de cada mod.
+Infinity generates these silhouettes on your PC from available subscriptions. Credits are taken from each mod's metadata.
 
-| Mod | Autores |
-| --- | --- |
-| [Sans DE](https://steamcommunity.com/sharedfiles/filedetails/?id=1869814191) | Shaunt, Soka, Delta Parallax |
-| [Monika DE](https://steamcommunity.com/sharedfiles/filedetails/?id=2108835464) | another_weon_more |
-| [Cuphead](https://steamcommunity.com/sharedfiles/filedetails/?id=2058032269) | Shaunt |
-| [Pepsi Man](https://steamcommunity.com/sharedfiles/filedetails/?id=2003067816) | HowlingComet |
-| [Ralsei](https://steamcommunity.com/sharedfiles/filedetails/?id=2249417003) | Mawral |
-| [Hornet](https://steamcommunity.com/sharedfiles/filedetails/?id=2934718204) | RuberCuber |
+- [Sans DE](https://steamcommunity.com/sharedfiles/filedetails/?id=1869814191) — Shaunt, Soka, Delta Parallax.
+- [Monika DE](https://steamcommunity.com/sharedfiles/filedetails/?id=2108835464) — another_weon_more.
+- [Cuphead](https://steamcommunity.com/sharedfiles/filedetails/?id=2058032269) — Shaunt.
+- [Pepsi Man](https://steamcommunity.com/sharedfiles/filedetails/?id=2003067816) — HowlingComet.
+- [Ralsei](https://steamcommunity.com/sharedfiles/filedetails/?id=2249417003) — Mawral.
+- [Hornet](https://steamcommunity.com/sharedfiles/filedetails/?id=2934718204) — RuberCuber.
 
-Las capturas muestran partidas locales. Cada jugador descarga los personajes por separado. La música del menú y los efectos del mod usan muestras de VSCO 2 Community Edition (CC0), de Versilian Studios. Los gráficos y sonidos originales permanecen en la instalación del jugador. La música del instalador Orbit se creó con Sound y se editó para ajustar su duración y sus bucles.
+Gameplay screenshots show local matches; each player downloads characters separately. Menu music and mod effects use samples from VSCO 2 Community Edition (CC0), Versilian Studios. Original game graphics and sounds remain in the player's game installation. Orbit installer music was created using Sound and edited for timing and loops.
 
-## Personajes vistos durante el desarrollo
+## Characters seen during development
 
-- [Joker](https://steamcommunity.com/sharedfiles/filedetails/?id=3018750370) y [100% Joker](https://steamcommunity.com/sharedfiles/filedetails/?id=2013448650), variantes instaladas durante el desarrollo.
-- [2B](https://steamcommunity.com/sharedfiles/filedetails/?id=2244131685) por Sakamoto3, Team NeRVe, Supersonic y Ruby.
-- [Anne](https://steamcommunity.com/sharedfiles/filedetails/?id=2683554274) por Calvin y Hobbies.
-- [Asriel Dreemurr](https://steamcommunity.com/sharedfiles/filedetails/?id=3827206045) por Khepri, Soka, Ambi, Reaver y Krispy.
+- [Joker](https://steamcommunity.com/sharedfiles/filedetails/?id=3018750370) and [100% Joker](https://steamcommunity.com/sharedfiles/filedetails/?id=2013448650), variants installed during development.
+- [2B](https://steamcommunity.com/sharedfiles/filedetails/?id=2244131685) by Sakamoto3, Team NeRVe, Supersonic and Ruby.
+- [Anne](https://steamcommunity.com/sharedfiles/filedetails/?id=2683554274) by Calvin and Hobbies.
+- [Asriel Dreemurr](https://steamcommunity.com/sharedfiles/filedetails/?id=3827206045) by Khepri, Soka, Ambi, Reaver and Krispy.
+
+Creators who would like a credit corrected, an example removed or a concern addressed can open an issue.

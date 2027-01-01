@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using System.Reflection;
 using System.Text;
 using Microsoft.VisualBasic.FileIO;
-[assembly: AssemblyVersion("2.0.1.0")]
+[assembly: AssemblyVersion("2.0.2.0")]
 partial class Orbit:Form {
  static readonly string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"JM Studios","Orbit");
  static readonly string config=Path.Combine(home,"carpetas.txt");
@@ -22,7 +22,7 @@ partial class Orbit:Form {
  static readonly string temp=Path.Combine(Path.GetTempPath(),"JMOrbit-"+Guid.NewGuid().ToString("N"));
  Color mint=Color.FromArgb(196,162,255), muted=Color.FromArgb(179,186,215), surface=Color.FromArgb(52,40,84);
  Label state,steam;
- Button primary,remove,refresh;
+ Button primary,remove,homeRemove,refresh;
  bool busy,ok;
  static Stream Data(string name){return Assembly.GetExecutingAssembly().GetManifestResourceStream(name);}
  bool Owned(){return Managed(game);}
@@ -55,9 +55,8 @@ partial class Orbit:Form {
   }finally{if(File.Exists(next))File.Delete(next);}
  }
  string Pick(string title,string path){
-  using(var dlg=new FolderBrowserDialog{Description=title,SelectedPath=Directory.Exists(path)?path:"",ShowNewFolderButton=title.StartsWith("Destination")}){
-   return dlg.ShowDialog(this)==DialogResult.OK?Path.GetFullPath(dlg.SelectedPath):null;
-  }
+  try{return FolderPicker.Select(Handle,title,path);}
+  catch(Exception error){MessageBox.Show(this,error.Message,"Choose a folder",MessageBoxButtons.OK,MessageBoxIcon.Warning);return null;}
  }
  Orbit(){
   if(File.Exists(config)&&(File.GetAttributes(config)&FileAttributes.ReparsePoint)==0&&new FileInfo(config).Length<=65536){
@@ -76,8 +75,8 @@ partial class Orbit:Form {
   Text="Orbit  ·  Rivals Infinity"; Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   SetupSurface();
   SetupSound();
-  var existing=Btn("Already installed?",151,161,198,34,surface);
-  startPage.Height=205;startPage.Controls.Add(existing);
+  var existing=Btn("Already installed?",67,164,194,36,surface);
+  startPage.Height=208;startPage.Controls.Add(existing);
   existing.Click+=async(sender,e)=>{
    if(busy||changing)return;
    using(var dlg=new OpenFileDialog{Title="Select your existing Infinity launcher",Filter="Infinity launcher|Infinity.exe;Rivals of Aether Infinity.exe",CheckFileExists=true}){
@@ -125,7 +124,10 @@ partial class Orbit:Form {
   busy=true;UpdateUI();
   try{await CreateLink();}finally{busy=false;UpdateUI();}
  };
- remove.Click+=async(s,e)=>{
+ homeRemove.Click+=Uninstall;
+ remove.Click+=Uninstall;
+ }
+ async void Uninstall(object sender,EventArgs e){
   if(busy||changing||Playing())return;
   string folder=game;
   if(!Managed(folder)){
@@ -140,17 +142,16 @@ partial class Orbit:Form {
   if(choice!=DialogResult.Yes && choice!=DialogResult.No)return;
   if(choice==DialogResult.No && MessageBox.Show("Recycle the entire folder, including personal files?\n\n"+folder,
      "Confirm removal",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
-  busy=true;remove.Enabled=false;
+  busy=true;remove.Enabled=homeRemove.Enabled=false;
   try{
    if(Playing())return;
    string backup=RemoveInstallation(folder,Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),choice==DialogResult.Yes);
    if(pathsPage.Visible&&String.Equals(folder,game,StringComparison.OrdinalIgnoreCase)){
-    ok=false;UpdateUI();await Swap(false);
+    ok=false;await Swap(false);
    }
    MessageBox.Show(backup==null?"Infinity uninstalled.":"Infinity uninstalled. Your files are saved in:\n"+backup,"Orbit");
   }catch(OperationCanceledException){}catch(Exception error){MessageBox.Show(error.Message,"Orbit");}
   finally{busy=false;UpdateUI();}
- };
  }
  static bool Managed(string folder){
   try{
@@ -211,7 +212,7 @@ partial class Orbit:Form {
  void UpdateUI(){
  bool installed=Owned(),conflict=Directory.Exists(game)&&!installed;
  primary.Text=installed?"Play":"Install Infinity";primary.Enabled=!busy&&ok&&!conflict&&(installed?File.Exists(exe):!light||Directory.Exists(previous));
- shortcut.Enabled=!busy&&!installed;back.Enabled=!busy;chooseDest.Enabled=chooseOld.Enabled=!busy&&!installed;chooseBase.Enabled=!busy;shortcut.Visible=!installed;back.Visible=!installed;remove.Visible=!flying;remove.Enabled=!busy;refresh.Enabled=!busy;
+ shortcut.Enabled=!busy&&!installed;back.Enabled=!busy;chooseDest.Enabled=chooseOld.Enabled=!busy&&!installed;chooseBase.Enabled=!busy;shortcut.Visible=!installed;back.Visible=!installed;remove.Visible=installed&&!flying;homeRemove.Enabled=remove.Enabled=!busy;refresh.Enabled=!busy;
  repair.Visible=installed&&!flying;repair.Enabled=!busy&&installed&&File.Exists(exe);
  state.Text=conflict?"Existing folder protected":installed?"Installed":ok?"Ready to install":"Waiting for checks";}
  string Python(string args){

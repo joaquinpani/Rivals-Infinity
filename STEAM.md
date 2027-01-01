@@ -1,7 +1,9 @@
 # Steam Workshop
 
-[Infinity Lite](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080) es un escenario. Para usar el catálogo de luchadores, las presentaciones y la música necesitas la [instalación de Infinity](INSTALL.md). Consulta el [aviso de seguridad](README.md#aviso-de-seguridad) si recibes una advertencia.
+[Infinity Lite](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080) is a stage. The separate [Infinity installation](INSTALL.md) adds the paged character catalog, introductions and music. Read the [security notice](README.md#security-notice) if you encounter an antivirus warning.
 
-Suscríbete al menos a [un luchador](https://steamcommunity.com/app/383980/workshop/) y espera a que Steam termine la descarga. Puedes elegir los personajes que quieras. Las [seis siluetas del título](CREDITS.md) son opcionales. El proyecto no distribuye los paquetes de esos personajes.
+Subscribe to at least one fighter from the [Rivals of Aether Workshop](https://steamcommunity.com/app/383980/workshop/) and wait for Steam downloads. Choose whichever characters you prefer. The six [optional title silhouettes](CREDITS.md) are generated locally; their mod packages are not integrated into Infinity.
 
-Si falta un archivo, busca el ID del elemento en el mensaje de error. Revisa las descargas de Steam, inicia Rivals una vez y ciérralo. Si el problema continúa, incluye el ID y el nombre del archivo en [tu informe](https://github.com/joaquinpani/Rivals-Infinity/issues/new). Oculta las rutas personales de las capturas.
+## Missing items and troubleshooting
+
+If the installer reports a missing file, note its Workshop item ID. The reported example, [2195368698](https://steamcommunity.com/sharedfiles/filedetails/?id=2195368698), may lack its expected local configuration file. Check Steam's downloads and subscriptions, start Rivals once and close it. Later builds skip unavailable character metadata instead of stopping the entire roster. If it persists, include the item ID and missing filename in a [bug report](https://github.com/joaquinpani/Rivals-Infinity/issues/new). Redact personal paths from screenshots.

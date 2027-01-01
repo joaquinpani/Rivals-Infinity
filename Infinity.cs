@@ -61,7 +61,12 @@ internal static class Infinity {
         var start = new ProcessStartInfo(Path.Combine(Game, "RivalsofAether.exe")) {
             WorkingDirectory = Game, UseShellExecute = false
         };
-        using (var game = Process.Start(start)) game.WaitForExit();
+        using (var game = Process.Start(start)) {
+            game.WaitForExit();
+            if (game.ExitCode != 0)
+                throw new InvalidOperationException("Rivals closed unexpectedly (0x" +
+                    game.ExitCode.ToString("X8") + "). Check the Windows Application log and report this code with your Orbit version.");
+        }
     }
 
     [STAThread]
@@ -71,7 +76,8 @@ internal static class Infinity {
             if (check) { CheckInstallation(); return 0; }
             bool first;
             using (var guard = new Mutex(false, @"Local\RivalsVersus50Launcher", out first)) {
-                if (!first) return 3;
+                if (!first)
+                    throw new InvalidOperationException("Another Infinity launcher is active. Close the other copy of Rivals or wait for setup to finish.");
                 CheckInstallation();
                 Launch();
             }

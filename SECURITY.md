@@ -1,81 +1,95 @@
-# Seguridad de Orbit
+# Orbit security and antivirus reports
 
-[Volver al aviso](README.md#aviso-de-seguridad) · [Pruebas de 2.0.1](TESTS.md) · [Comunicar un problema](https://github.com/joaquinpani/Rivals-Infinity/issues/new)
+[Return to the security notice](README.md#security-notice) · [Tests](TESTS.md) · [Report a concern](https://github.com/joaquinpani/Rivals-Infinity/issues/new)
 
-## Si recibes una advertencia
+## If Windows or VirusTotal warns you
 
-Deja el archivo en cuarentena. Mantén el antivirus activo y evita las exclusiones. Para informar del problema basta con el nombre de la detección, el producto, la fecha, el nombre del archivo y, si ya la tienes, la huella SHA-256. Oculta datos personales y no publiques archivos del juego ni registros completos. Si el antivirus ya retiró el ejecutable, no lo restaures para calcular la huella.
-
-Si conservas el archivo y quieres identificarlo sin ejecutarlo, abre PowerShell en la carpeta de descarga y usa este comando.
+Keep antivirus enabled. Leave a blocked file in quarantine; do not restore it to calculate its hash. If you still have an unblocked download, you can identify the file without executing it:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 -LiteralPath .\Orbit.exe
 ```
 
-La huella identifica los bytes de una descarga. No acredita que el programa sea seguro. Orbit 2.0.1 se distribuye sin firma Authenticode.
+A matching SHA-256 identifies the bytes, not their safety. Orbit is not Authenticode-signed. If reporting an alert, include the detection label, product, date, filename, and hash if already available; redact personal directories and account information. Do not upload your installed game or private logs.
 
-## Qué archivo se analizó
+## Orbit 2.0.2 — new build
 
-| Versión | SHA-256 | Resultado al documentarla |
-|---|---|---|
-| 2.0.1 preliminar | `a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543` | [Consulta sin informe](https://www.virustotal.com/gui/file/a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543). Sin recuento confirmado. |
-| 2.0.0 con cuatro pistas | `044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734` | [8/67](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734) el 1 de enero de 2027 a las 18:36:28 UTC. Un análisis anterior de la misma huella dio 8/69. |
-| 2.0.0 anterior | `415ab809dbcdea1119d199f72d7ed79b5acc4073f831000992558d0cbc4012f1` | [10/69](https://www.virustotal.com/gui/file/415ab809dbcdea1119d199f72d7ed79b5acc4073f831000992558d0cbc4012f1) |
-| 1.2.0 | `ecdb5c3f6623bf8bc392cc1a245e7221513a5f727c85e7a67db87c81bf520cec` | [7/69](https://www.virustotal.com/gui/file/ecdb5c3f6623bf8bc392cc1a245e7221513a5f727c85e7a67db87c81bf520cec) |
+SHA-256: d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf`n
+[Check this exact file on VirusTotal](https://www.virustotal.com/gui/file/d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf). No scan result is established here. The 2.0.1 and 2.0.0 reports below are historical, not results for 2.0.2.
 
-## Qué dicen los ocho motores sobre 2.0.0
+## Historical reports: exact files, not guesses
 
-Los veredictos se refieren a la copia cuya huella comienza por `044993fb`. No conocemos una causa confirmada por los fabricantes. Las etiquetas no identifican líneas de código. Tampoco indican cuántos programas maliciosos contiene un archivo.
+### Orbit 2.0.1 — 7/70
 
-| Motor | Etiqueta exacta | Interpretación |
-|---|---|---|
-| Arctic Wolf | `Unsafe` | Advertencia general. No especifica una familia. |
-| Bkav Pro | `W32.Malware.1B700EFD` | Clasificación para Windows con un identificador propio. |
-| CrowdStrike Falcon | `Win/malicious_confidence_70% (D)` | Puntuación interna del motor. No expresa la probabilidad de que se infecte tu equipo. |
-| MaxSecure | `Trojan.Malware.300983.susgen` | Clasificación de troyano con un identificador del fabricante. |
-| Microsoft | `Trojan:Win32/Wacatac.B!ml` | Microsoft asignó la categoría troyano, plataforma Win32 y familia Wacatac, variante B. [Cómo interpreta Microsoft esos nombres](https://learn.microsoft.com/en-us/unified-secops/malware-naming). |
-| SecureAge | `Malicious` | Veredicto general. No detalla una conducta. |
-| Tamiza | `ML:MSIL/Generic.T5` | Etiqueta genérica de aprendizaje automático que menciona el lenguaje intermedio de .NET. |
-| Trapmine | `Malicious.high.ml.score` | El motor comunicó una puntuación alta de su modelo. |
+SHA-256: `a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543`
 
-Un jugador informó de `Trojan:Win32/Bearfoos.A!ml`. Sin la huella correspondiente no podemos asignar ese aviso a una compilación concreta. En una comprobación local de la copia `044993fb`, Microsoft Defender con inteligencia 1.469.74.0 no encontró amenazas. [VirusTotal explica por qué los resultados locales pueden diferir](https://docs.virustotal.com/docs/antivirus-verdict-differs).
+[Original VirusTotal report](https://www.virustotal.com/gui/file/a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543)
 
-El [informe de comportamiento de la copia de cuatro pistas](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734/behavior) mostraba el inicio de Orbit y archivos temporales de música. El resumen agrupado no mostraba detecciones de comportamiento. Registró tráfico UDP al puerto 53 sin identificar su origen de forma concluyente. No permitió verificar una instalación completa ni una partida.
+![7 of 70 engines flagged the 2.0.1 file](media/virustotal-2.0.1.jpg)
 
-## Qué hace la versión 2.0.1
+The screenshot recorded January 1, 2027 shows these seven vendor verdicts:
 
-Esta sección documenta el código publicado con **2.0.1**. Los controles nuevos no se pueden atribuir retroactivamente al archivo de 8/67.
+- **Arctic Wolf — `Unsafe`.** General risk classification; it gives no specific behavior.
+- **Bkav Pro — `W32.Malware.3D3AA904`.** Windows malware label with the vendor's own identifier. It does not identify a code location.
+- **CrowdStrike Falcon — `Win/malicious_confidence_60% (D)`.** An internal confidence score, not a measured probability that your computer will be infected.
+- **MaxSecure — `Trojan.Malware.300983.susgen`.** Trojan classification with a vendor-specific identifier; the report gives no underlying rule.
+- **SecureAge — `Malicious`.** General classification without an associated source line.
+- **Tamiza — `ML:MSIL/Generic.T5`.** Generic machine-learning label referencing .NET intermediate language (MSIL).
+- **Trapmine — `Malicious.high.ml.score`.** High model score, with no particular code location identified.
 
-### 1. Identificar Steam y los personajes
+### Orbit 2.0.0, four-track build — 8/67
 
-[paths50.py](paths50.py#L17-L34) consulta la ruta de Steam y sus bibliotecas. [steam_order.py](steam_order.py#L17-L51) usa el ID de la cuenta activa para localizar el archivo de suscripciones del juego y lee la configuración local de los luchadores. Así sabe qué nombres y retratos mostrar. El catálogo de esta versión guarda los identificadores, los nombres y el orden de los personajes. Las rutas de las imágenes se usan durante el procesamiento temporal.
+SHA-256: `044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734`
 
-### 2. Preparar la instalación
+[Original VirusTotal report](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734)
 
-[Orbit.cs](installer/Orbit.cs#L226-L257) comprueba la lista de 15 entradas del paquete antes de extraerlo en una carpeta temporal. Rechaza entradas duplicadas, vacías, inesperadas o que superen el presupuesto total de 96 MiB. [orbit.py](orbit.py#L9-L29) comprueba el SHA-256 de los recursos antes de abrir su manifiesto.
+![8 of 67 engines flagged the four-track 2.0.0 file](media/virustotal-2.0.0-four-tracks.jpg)
 
-[RuntimeTrust.cs](installer/RuntimeTrust.cs#L31-L70) comprueba la firma y el editor de Python y PowerShell para la instalación gráfica. Esos intérpretes preparan el catálogo y las imágenes. Esa comprobación no firma el propio instalador. [El instalador manual](Install.cmd) sigue una ruta diferente.
+The scan recorded January 1, 2027 at 18:36 UTC contains eight flags:
 
-El [gestor de recursos](installer/setup.py#L126-L180) prioriza el paquete incluido. Cuando existe pero está dañado, detiene el proceso. Si falta, el flujo de recursos puede buscar material local y descargar lo que falta desde una publicación del proyecto en GitHub. Verifica el resumen de la descarga antes de usarla.
+1. **Arctic Wolf — `Unsafe`.** An overall risk label. It does not tell us whether the installer, game-copy operation, bundled dependency or another feature was involved.
+2. **Bkav Pro — `W32.Malware.1B700EFD`.** A proprietary Windows detection. The identifier does not establish a particular behavior or responsible instruction.
+3. **CrowdStrike Falcon — `Win/malicious_confidence_70% (D)`.** Vendor-specific confidence classification. The report cannot be converted into an infection likelihood or assigned to a particular method.
+4. **MaxSecure — `Trojan.Malware.300983.susgen`.** A classification as a Trojan. No detection-rule details are provided.
+5. **Microsoft — `Trojan:Win32/Wacatac.B!ml`.** Microsoft's label specifies a Trojan classification, Windows platform and Wacatac family. The ML suffix denotes a machine-learning classification. [Microsoft malware naming](https://learn.microsoft.com/en-us/unified-secops/malware-naming).
+6. **SecureAge — `Malicious`.** General verdict. The report does not attribute the verdict to a source-code operation.
+7. **Tamiza — `ML:MSIL/Generic.T5`.** Generic ML classification referencing managed .NET code. It does not establish which assembly or instructions triggered the verdict.
+8. **Trapmine — `Malicious.high.ml.score`.** High score from the vendor's classification model; no source attribution is present.
 
-### 3. Crear la copia de juego y adaptar el mando
+The two reports are different builds. One player also reported Defender's `Trojan:Win32/Bearfoos.A!ml`, but did not provide the executable hash, so we cannot determine which build was flagged. A local Defender check of the four-track file did not find threats. These observations are not proof that it is safe or that any vendor has made a mistake. [Why local and VirusTotal results can differ](https://docs.virustotal.com/docs/antivirus-verdict-differs).
 
-[setup.py](installer/setup.py#L222-L286) evita usar como destino una instalación existente o la carpeta original de Steam. Comprueba los archivos requeridos, los copia en un directorio de preparación y modifica la referencia a la biblioteca del mando en esa copia. Verifica el resultado antes de escribirlo. La biblioteca [RoAPad_50](src/Control50.cpp#L132-L201) coordina los mandos y la interfaz del mod.
+Earlier builds: [2.0.0 — 10/69](https://www.virustotal.com/gui/file/415ab809dbcdea1119d199f72d7ed79b5acc4073f831000992558d0cbc4012f1) and [1.2.0 — 7/69](https://www.virustotal.com/gui/file/ecdb5c3f6623bf8bc392cc1a245e7221513a5f727c85e7a67db87c81bf520cec).
 
-[Infinity.cs](Infinity.cs#L14-L50) compara cinco componentes con el registro creado durante la instalación. Esta medida ayuda a detectar cambios accidentales. El registro es local y puede alterarse. Las instalaciones antiguas y manuales pueden carecer de él.
+## What the code actually does
 
-### 4. Interpretar la pantalla y preparar el catálogo
+This section documents the published 2.0.2 source. It explains legitimate operations that may be examined by an antivirus reviewer; it does **not** assign any verdict to a specific instruction without the vendor's evidence. The eight historical detections do not disclose their actual triggering rules.
 
-La interfaz de Infinity se superpone al juego. [El monitor](src/monitor50.h#L17-L69) lee una región de la pantalla para reconocer estados visuales y sincronizar la interfaz. Comprueba que la ventana esté delante y no esté minimizada. Una ventana que tape el juego puede aparecer en esa región. No identificamos una transmisión de esos píxeles en el código revisado.
+### 1. Steam discovery and Workshop subscriptions
+[paths50.py](paths50.py#L17-L34) locates Steam and its game libraries. [steam_order.py](steam_order.py#L17-L51) uses the active Steam account identifier to find local subscription metadata. This is necessary so players can use any downloaded Workshop fighters instead of a hardcoded list. The catalog stores fighter IDs, names and ordering. Source image paths are used during local processing; do not post these paths in bug reports.
 
-[prepare50.py](prepare50.py#L30-L92) comprueba el tamaño, las dimensiones y los bloques de cada PNG. Si el perfil de color opcional está dañado, lo omite solo de la copia temporal. [El generador de imágenes](artwork50.ps1#L134-L147) prepara retratos e iconos para el juego. La prueba con 107 personajes se describe en [TESTS.md](TESTS.md).
+### 2. Package verification and temporary extraction
+[Orbit.cs](installer/Orbit.cs#L227-L257) validates the expected archive entries and rejects duplicate, empty, unexpected or oversized entries before extracting to a temporary directory. [orbit.py](orbit.py#L9-L29) checks the resource archive's SHA-256 before using its manifest. [setup.py](installer/setup.py#L126-L180) uses bundled verified assets if available and checks the integrity of any fallback resource download from the project release. This is needed to prepare a standalone mod without distributing the original game.
 
-### 5. Música, accesos directos y desinstalación
+### 3. Python and PowerShell
+[RuntimeTrust.cs](installer/RuntimeTrust.cs#L31-L70) checks interpreter signatures and expected publishers before using Python and PowerShell for the GUI installation flow. The interpreters generate local portraits and catalog data. This check does not sign Orbit itself, and the manual installer follows a different flow.
 
-[Audio.cs](installer/Audio.cs#L10-L35) usa archivos temporales para reproducir las cuatro pistas de Orbit y trata de borrarlos al cerrar. [Nebula.cs](installer/Nebula.cs#L372-L401) gestiona el acceso directo opcional del escritorio.
+### 4. Independent copy of the game and controller integration
+[setup.py](installer/setup.py#L222-L286) validates the original game and prepares a separate staging directory, checks the required files and modifies the game library reference in that copy. [Control50.cpp](src/Control50.cpp) coordinates the in-game controller integration and overlay. It is necessary because the new selector interacts with the game. The 2.0.2 change corrects an invalid C file-open mode from `to` to `a`, which is standard append mode for the local diagnostic log, not a change designed to bypass antivirus detection.
 
-[Orbit.cs](installer/Orbit.cs#L122-L206) comprueba la carpeta y su marcador antes de retirarla. Puedes conservar toda la instalación como respaldo. Si eliges la papelera, se moverán también los archivos personales que hayas agregado dentro. Se bloquea esa operación cuando se detectan enlaces de redirección en el árbol de carpetas.
+[Infinity.cs](Infinity.cs#L14-L50) compares five installed components with the local integrity record. That record helps detect accidental changes but can itself be changed; it is not a digital signature.
 
-## Cómo se resolverán los avisos
+### 5. Display-state recognition and portraits
+[monitor50.h](src/monitor50.h#L17-L69) reads a limited screen region to recognize the game's visual state and synchronize the character selection, intro and transitions. The code checks that the game is foreground and not minimized; overlapping windows can appear in the region. The reviewed code did not show transmission of those pixels. [prepare50.py](prepare50.py#L30-L92) verifies PNG structure, size and dimensions; a damaged optional profile is omitted from the temporary copy. [artwork50.ps1](artwork50.ps1#L134-L147) prepares local icons for the roster.
 
-Los fabricantes deciden si mantienen o rectifican cada clasificación. [VirusTotal describe el procedimiento de revisión](https://docs.virustotal.com/docs/false-positive). Para Defender existe el [portal de análisis de Microsoft](https://www.microsoft.com/en-us/wdsi/filesubmission). Cualquier respuesta se debe contrastar con la huella del archivo que el fabricante analizó. Hasta tener ese dictamen, las alertas siguen bajo investigación.
+### 6. Music, desktop shortcuts and uninstall
+[Audio.cs](installer/Audio.cs#L10-L35) opens bundled installer tracks in temporary files and attempts to delete them at exit. [Nebula.cs](installer/Nebula.cs#L377-L401) creates the optional desktop shortcut with the game's launcher as its target. [FolderPicker.cs](installer/FolderPicker.cs) invokes the native Windows folder selection dialog. [Orbit.cs](installer/Orbit.cs#L130-L206) checks the managed directory and requires explicit confirmation before backup or Recycle Bin operations; linked directories are checked. These are expected installer operations, documented so users and antivirus reviewers can inspect them.
+
+## Evidence and limits
+
+The earlier local review compared all 150 inspected installer method instruction sequences to the locally rebuilt version, four tracks and 27 embedded resources, and the control library. The 2.0.1 test suite passed 20 tests; the 2.0.2 working build also passed the temporary installation test with 107 fighters and preserved the 175 original Steam file hashes. See [TESTS.md](TESTS.md). The [historical behavior report](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734/behavior) showed startup and temporary audio files but did not verify a complete installation or game session.
+
+The new binary's result cannot be inferred from either historical scan. Open source, local tests and hash comparisons all help with review but cannot guarantee the absence of malicious or vulnerable behavior.
+
+## Vendor review and responsible reporting
+
+Only each security vendor can confirm that its alert was incorrect or revise its classification. [VirusTotal explains how to request a false-positive review](https://docs.virustotal.com/docs/false-positive). For Defender, use the [Microsoft security submission portal](https://www.microsoft.com/en-us/wdsi/filesubmission). Any response should be associated with the exact hash reviewed. Until a vendor confirms a correction, its verdict remains unresolved. We welcome reports and do not ask players to override antivirus protections.
