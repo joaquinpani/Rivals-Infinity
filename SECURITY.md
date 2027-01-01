@@ -14,7 +14,8 @@ A matching SHA-256 identifies the bytes, not their safety. Orbit is not Authenti
 
 ## Orbit 2.0.2 — new build
 
-SHA-256: d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf`n
+SHA-256: `d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf`
+
 [Check this exact file on VirusTotal](https://www.virustotal.com/gui/file/d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf). No scan result is established here. The 2.0.1 and 2.0.0 reports below are historical, not results for 2.0.2.
 
 ## Historical reports: exact files, not guesses
