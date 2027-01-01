@@ -5,10 +5,10 @@
 !/LICENSE*
 !/build.cmd
 !/Infinity.cs
-!/arte50.ps1
-!/preparar50.py
-!/orden_steam.py
-!/rutas50.py
+!/artwork50.ps1
+!/prepare50.py
+!/steam_order.py
+!/paths50.py
 !/src/
 !/src/*.cpp
 !/src/*.h
@@ -33,8 +33,8 @@
 !/workshop/Infinity/sprites/*.png
 !/workshop/Infinity/sounds/
 !/workshop/Infinity/sounds/*.ogg
-!/Instalar.cmd
-!/empaquetar.py
+!/Install.cmd
+!/package.py
 
 !/installer/*.json
 !/orbit.py
@@ -42,3 +42,4 @@
 
 /workshop/
 /media/orbit.gif
+
