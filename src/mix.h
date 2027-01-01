@@ -60,7 +60,7 @@ struct NativeFade {
         if (abs(actual - last) > .0005f) {
             session.Reset();
             external = true;
-            info("Mezcla ajuste manual");
+            info("Mix adjustment manual");
             return;
         }
         if (mode != want) {
@@ -69,7 +69,7 @@ struct NativeFade {
             start = now;
             to = base * (mode == Reveal ? .16f : mode == Normal ? 1.f : .38f);
             span = mode == Reveal ? 225 : mode == Normal ? 430 : 330;
-            info("Mezcla fase %d %.3f a %.3f", mode, from, to);
+            info("Mix phase %d %.3f to %.3f", mode, from, to);
         }
         if (!span)
             return;
@@ -81,7 +81,7 @@ struct NativeFade {
             last = value;
         }
         if (u >= 1 && span != 0) {
-            info("Mezcla destino %d %.3f", mode, last);
+            info("Mix target %d %.3f", mode, last);
             if (!mode)
                 session.Reset();
             else {

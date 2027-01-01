@@ -1,4 +1,4 @@
-#include "pantalla.h"
+#include "screen.h"
 HWND layer;
 struct Marker {
     int pick = -1;
@@ -13,7 +13,7 @@ HBITMAP picture = nullptr;
 vector<int> order;
 void loadRoster() {
     FILE *f = nullptr;
-    if (fopen_s(&f, "orden50.txt", "r") == 0) {
+    if (fopen_s(&f, "order50.txt", "r") == 0) {
         int v;
         while (fscanf_s(f, "%d", &v) == 1 && v > 0 && v < 10000)
             order.push_back(v);
@@ -21,7 +21,7 @@ void loadRoster() {
     }
 }
 
-// El fondo de cada página se abre una vez. Sólo se invalidan las celdas afectadas.
+// El fondo de cada page se abre una vez. Sólo se invalidan las celdas afectadas.
 static HDC baseDC, menuDC;
 // Misma geometría lógica que el juego, a resolución nativa de 1080p.
 static HDC canvasHD(HDC parent) {
@@ -250,7 +250,7 @@ static void badge(RECT box, int slot, int count, int n) {
             ribbons.resize(pg + 1);
         if (!ribbons[pg]) {
             wchar_t path[64];
-            swprintf_s(path, L"foco%d.bmp", pg);
+            swprintf_s(path, L"focus%d.bmp", pg);
             ribbons[pg] = (HBITMAP)LoadImageW(nullptr, path, IMAGE_BITMAP, 0, 0,
                                               LR_LOADFROMFILE | LR_CREATEDIBSECTION);
         }
@@ -333,7 +333,7 @@ void paintMenu(HWND win) {
         pagesCached.resize(pg + 1);
     if (!pagesCached[pg]) {
         wchar_t path[100];
-        swprintf_s(path, L"pagina%d.bmp", pg);
+        swprintf_s(path, L"page%d.bmp", pg);
         pagesCached[pg] = (HBITMAP)LoadImageW(nullptr, path, IMAGE_BITMAP, 0, 0,
                                               LR_LOADFROMFILE | LR_CREATEDIBSECTION);
         if (!pagesCached[pg])
@@ -408,7 +408,7 @@ void paintMenu(HWND win) {
         SetTextColor(menuDC, RGB(11, 11, 32));
         DrawTextW(menuDC, L"X", -1, &key, DT_SINGLELINE | DT_CENTER | DT_VCENTER);
         SetTextColor(menuDC, RGB(230, 248, 255));
-        DrawTextW(menuDC, L"PARA ELEGIR CPU", -1, &caption, DT_SINGLELINE | DT_VCENTER);
+        DrawTextW(menuDC, L"TO SELECT CPU", -1, &caption, DT_SINGLELINE | DT_VCENTER);
         SelectObject(menuDC, old);
     }
     drawn = cpuMenu >= 0 ? -1 : pg;

@@ -39,7 +39,7 @@ static void play(int id) {
 static void silence(int id) {
     event[id] = 0;
 }
-#include "mezcla.h"
+#include "mix.h"
 static void loop() {
     NativeFade fade;
     FILE *file = nullptr;
@@ -101,7 +101,7 @@ static void loop() {
             pid == GetCurrentProcessId() && SUCCEEDED(mgr->GetSimpleAudioVolume(nullptr, 0, &level)) &&
             SUCCEEDED(level->GetMute(&muted)) && !muted && SUCCEEDED(level->SetMute(TRUE, nullptr))) {
             gate.vol = level;
-            info("Cierre audio nativo");
+            info("Close audio native");
         }
     };
     struct Voice {
@@ -116,7 +116,7 @@ static void loop() {
     bool heldBed = false;
     bool closed = false;
     float gain = min(100u, GetPrivateProfileIntW(L"Infinity", L"FX", 85, L".\\Infinity.ini")) * .01f;
-    info("Nebula FX listo");
+    info("Nebula FX ready");
     while (true) {
         Sleep(5);
         DWORD now = GetTickCount(), door = event[Door], age = now - door, pid = 0;
@@ -129,7 +129,7 @@ static void loop() {
         if (!lock && gate.vol) {
             gate.reset();
             if (!gate.vol)
-                info("Audio nativo restaurado");
+                info("Audio native restored");
         }
         closed = lock;
         UINT32 pad;
@@ -176,7 +176,7 @@ static void loop() {
             heldBed = sustain;
             if (sustain && level == 0)
                 h = 0;
-            info("READY ambiente %d", int(sustain));
+            info("READY ambience %d", int(sustain));
         }
         for (unsigned k = 0; k < n; k++) {
             level += clamp((sustain ? 1.f : 0.f) - level, -.00013f, .000046f);

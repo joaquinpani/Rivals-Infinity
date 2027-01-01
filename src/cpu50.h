@@ -42,7 +42,7 @@ void aimCPU(Player &c, HWND win) {
     int slot = c.target;
     int type = slotType(slot);
     if (c.mode == GRAB) {
-        info("CPU %d ficha recogida", slot + 1);
+        info("CPU %d card collected", slot + 1);
         c.moved = true;
         startPick(c, win);
         return;
@@ -53,16 +53,16 @@ void aimCPU(Player &c, HWND win) {
         c.mode = CPU_PICK;
         c.entered = GetTickCount();
         c.moved = true;
-        info("CPU %d activa", slot + 1);
+        info("CPU %d active", slot + 1);
         refresh(win);
         return;
     }
     if (++c.aims > 23 || ownerOf(slot) >= 0) {
-        restore(c, win, "CPU no disponible");
+        restore(c, win, "CPU not available");
         return;
     }
     if (!pointerAt(c.slot, x, y)) {
-        info("CPU %d buscar puntero", slot + 1);
+        info("CPU %d locate pointer", slot + 1);
         push(0x4100, 8, 5);
         return;
     }
@@ -91,7 +91,7 @@ void aimCPU(Player &c, HWND win) {
         }
     }
     int dx = tx - x, dy = ty - y;
-    info("CPU%d tipo %d cursor %d %d a %d %d", slot + 1, type, x, y, tx, ty);
+    info("CPU%d type %d cursor %d %d to %d %d", slot + 1, type, x, y, tx, ty);
     if (abs(dx) > (token ? 6 : 16) || abs(dy) > (token ? 6 : 10)) {
         bool horiz = abs(dx) > abs(dy);
         int delta = horiz ? dx : dy;
@@ -107,7 +107,7 @@ void aimCPU(Player &c, HWND win) {
         return;
     }
     if (++c.cpuClicks > 4) {
-        restore(c, win, "CPU cancelada");
+        restore(c, win, "CPU canceled");
         return;
     }
     push(OK, 3, 12);

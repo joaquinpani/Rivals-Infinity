@@ -1,4 +1,4 @@
-#include "pintar.h"
+#include "paint.h"
 #include <deque>
 
 deque<WORD> steps[4];
@@ -17,7 +17,7 @@ void initData() {
     loadRoster();
     vector<DWORD> icons(order.size() * 225);
     FILE *f = nullptr;
-    if (fopen_s(&f, "iconos50.bin", "rb") == 0) {
+    if (fopen_s(&f, "icons50.bin", "rb") == 0) {
         if (fread(icons.data(), 4, icons.size(), f) != icons.size())
             fill(icons.begin(), icons.end(), 0);
         fclose(f);

@@ -121,9 +121,9 @@ static bool show(HWND win, int y, int h, BYTE alpha, bool ready = false) {
                      SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
     return ok;
 }
-#include "trajes.h"
-#include "prisma.h"
-#include "optica.h"
+#include "outfits.h"
+#include "prism.h"
+#include "optics.h"
 #include "eclipse.h"
 static void movie(double clock) {
     if (clock < .53) {
@@ -198,12 +198,12 @@ static void rememberLineup(HWND win) {
             pick[count++] = artPick[i];
         }
     readSuits(win);
-    info("READY participantes %d", count);
+    info("READY participants %d", count);
 }
 #include "ready.h"
-#include "remate.h"
-#include "compuertas.h"
-#include "recuperar.h"
+#include "finish.h"
+#include "gates.h"
+#include "recover.h"
 static void arm(HWND win, DWORD now) {
     if (armed && now - armed < 500)
         return;
@@ -318,7 +318,7 @@ static bool cinematic(HWND win, DWORD id, XINPUT_STATE *st, DWORD now) {
         goAt = goFrame = 0;
         lookForGo = now;
         sonido::play(sonido::Countdown);
-        info("Reinicio Infinity: contador");
+        info("Restart Infinity: timer");
         return false;
     } else {
         if (p.wButtons & BACK) {
@@ -328,7 +328,7 @@ static bool cinematic(HWND win, DWORD id, XINPUT_STATE *st, DWORD now) {
         if (edge && map(win)) {
             check = now;
             polls = 0;
-            info("Accion en mapas");
+            info("Action at maps");
         }
         if (!check || polls >= 60 || now - check > 12000 || now - scan < 24)
             return false;
@@ -343,11 +343,11 @@ static bool cinematic(HWND win, DWORD id, XINPUT_STATE *st, DWORD now) {
         init();
         for (int j = 0; j < count; j++) {
             wchar_t path[48];
-            swprintf_s(path, L"duelo%d.bmp", pick[j] / 50);
+            swprintf_s(path, L"duel%d.bmp", pick[j] / 50);
             cards[j] = (HBITMAP)LoadImageW(nullptr, path, IMAGE_BITMAP, 0, 0,
                                            LR_LOADFROMFILE | LR_CREATEDIBSECTION);
             if (!cards[j])
-                info("Atlas no disponible P%d", slot[j] + 1);
+                info("Atlas not available P%d", slot[j] + 1);
         }
 
         prepareHeroes();

@@ -3,7 +3,7 @@ import hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile, urllib.
 from pathlib import Path
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE.parent))
-from rutas50 import steam_root, libraries, workshop
+from paths50 import steam_root, libraries, workshop
 
 def require(ok, reason):
     if not ok:
@@ -30,7 +30,7 @@ def game_dir():
             path = apps / 'common' / entry[1]
             if (path / 'RivalsofAether.exe').is_file():
                 return path
-    raise ValueError('No se encontró Rivals of Aether en Steam.')
+    raise ValueError('Steam installation of Rivals of Aether not found.')
 
 def u(b,p):
     return struct.unpack_from('<I', b, p)[0]
@@ -47,7 +47,7 @@ def chunks(b):
     while p<len(b):
         parts[bytes(b[p:p+4])]=p+8
         p+=8+u(b,p+4)
-    require(p==len(b) and u(b,4)==len(b)-8,'Formato de juego desconocido')
+    require(p==len(b) and u(b,4)==len(b)-8,'Unknown game format')
     return parts
 
 def image(b,t):
@@ -71,7 +71,7 @@ def group(b,replacements):
     put(result,4,len(result)-8)
     put(result,12,len(result)-16)
     for i in range(count):
-        require(group_item(result,i)==replacements.get(i,group_item(b,i)),'Error de audio')
+        require(group_item(result,i)==replacements.get(i,group_item(b,i)),'Audio verification failed')
     return result
 
 def graphics(game,z,m,work,patches=None):
@@ -102,7 +102,7 @@ def graphics(game,z,m,work,patches=None):
     new=chunks(b)[b'AUDO']
     for i,addr in enumerate(audio):
         put(b,new+4+i*4,addr+new-parts[b'AUDO'])
-    require(all(b[u(b,t+8):u(b,t+8)+8]==b'\x89PNG\r\n\x1a\n' for t in textures),'Atlas inválido')
+    require(all(b[u(b,t+8):u(b,t+8)+8]==b'\x89PNG\r\n\x1a\n' for t in textures),'Invalid atlas')
     (game/'data.win').write_bytes(b)
 
 PACK_NAME = 'Infinity-recursos.zip'
@@ -125,16 +125,16 @@ def resource_dirs():
 
 def validate(z):
     require(len(z.infolist()) == len(INDEX) and set(z.namelist()) == set(INDEX),
-            'El paquete no coincide con el manifiesto de Infinity.')
+            'Package does not match the Infinity manifest.')
     for name,(size,h) in INDEX.items():
         require(z.getinfo(name).file_size == size and sha(z.read(name)) == h,
-                'Recurso incompatible: ' + name)
+                'Incompatible resource: ' + name)
 
 def get_pack(path, expected, temp):
     # A bundled pack is authoritative. Never repair it by silently going online.
     if path.exists():
-        require(digest(path)==expected,'Paquete adjunto dañado. Extrae de nuevo el ZIP.')
-        print('Recursos incluidos verificados.')
+        require(digest(path)==expected,'Damaged package. Extract the ZIP again.')
+        print('Bundled resources verified.')
         return path
     found={}
     for folder in resource_dirs():
@@ -142,9 +142,9 @@ def get_pack(path, expected, temp):
             candidate=folder/PACK_NAME
             if candidate.is_file():
                 if digest(candidate)==expected:
-                    print('Paquete local verificado. Sin descarga.')
+                    print('Local package verified. Download skipped.')
                     return candidate
-                print('Se omitió un paquete local incompatible.')
+                print('Skipped incompatible local package.')
             for name,(size,h) in INDEX.items():
                 if name in found:
                     continue
@@ -158,17 +158,17 @@ def get_pack(path, expected, temp):
     missing=sorted(set(INDEX)-set(found))
     downloaded=temp/PACK_NAME
     if missing:
-        print('Faltan recursos verificados: '+', '.join(missing))
-        print('Descargando el paquete oficial de respaldo desde GitHub.')
+        print('Missing verified resources: '+', '.join(missing))
+        print('Downloading fallback package from GitHub.')
         try:
             with urllib.request.urlopen(DOWNLOAD, timeout=90) as src, downloaded.open('xb') as dst:
                 shutil.copyfileobj(src,dst)
         except OSError as e:
-            raise ValueError('Sin descarga. Coloca Infinity-recursos.zip junto a Instalar.cmd y reintenta.') from e
-        require(digest(downloaded)==expected,'Falló la verificación de la descarga.')
+            raise ValueError('Download failed. Put Infinity-recursos.zip beside Install.cmd and retry.') from e
+        require(digest(downloaded)==expected,'Download verification failed.')
         if not found:
             return downloaded
-    print(f'Recursos locales verificados: {len(found)}/{len(INDEX)}')
+    print(f'Verified local resources: {len(found)}/{len(INDEX)}')
     combined=temp/'combinado.zip'
     with zipfile.ZipFile(combined,'x') as z:
         for name,f in found.items():
@@ -209,15 +209,15 @@ def lite_stage():
 def install(target,pack,expected,source=None,previous=None,orbit=False):
     source=(source or game_dir()).resolve()
     target=target.resolve()
-    require(not target.is_relative_to(source), 'Elige un destino fuera del juego original.')
+    require(not target.is_relative_to(source), 'Choose a folder outside the original game.')
     if previous:
         previous=previous.resolve()
-        require(not target.is_relative_to(previous),'Elige un destino fuera de la instalación anterior.')
+        require(not target.is_relative_to(previous),'Choose a folder outside the previous installation.')
         if (previous/'Versus50').is_dir():
             previous=previous/'Versus50'
     if orbit:
-        require(target.name=='Rivals Infinity','Destino de Orbit no válido.')
-        require(not any(p.name.lower() in ('steamapps','rivalsofaether') for p in target.parents),'Usa una carpeta fuera de Steam y de las partidas.')
+        require(target.name=='Rivals Infinity','Invalid Orbit destination.')
+        require(not any(p.name.lower() in ('steamapps','rivalsofaether') for p in target.parents),'Choose a folder outside Steam and game saves.')
     reuse={}
     logo,patches=stage_assets(previous)
     if previous and not (logo or patches):
@@ -228,19 +228,19 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
         if not ('data.win' in reuse and 'splash.png' in reuse):
             reuse.pop('data.win',None)
             reuse.pop('splash.png',None)
-        require(reuse,'No hay recursos compatibles. Elige otra instalación de Infinity o el modo completo.')
-        print('Reutilizados: '+str(len(reuse)))
-    require(not target.exists(),'Ya existe el destino. Escoge una carpeta nueva.')
-    require(shutil.which('pwsh') and sys.version_info>=(3,10),'Se necesitan PowerShell 7 y Python 3.10 o posterior.')
+        require(reuse,'No compatible files. Choose another Infinity installation or use full mode.')
+        print('Reused: '+str(len(reuse)))
+    require(not target.exists(),'Destination exists. Choose a new folder.')
+    require(shutil.which('pwsh') and sys.version_info>=(3,10),'PowerShell 7 and Python 3.10 or newer required.')
     for lib in libraries(steam_root()):
-        require(not target.resolve().is_relative_to((lib/'steamapps').resolve()),'Elige una carpeta fuera de Steam.')
+        require(not target.resolve().is_relative_to((lib/'steamapps').resolve()),'Choose a folder outside Steam.')
     with tempfile.TemporaryDirectory() as cache, zipfile.ZipFile(get_pack(pack,expected,Path(cache))) as z:
         validate(z)
         m=json.loads(z.read('manifest.json'))
         for name,h in m['base'].items():
-            require((source/name).is_file() and digest(source/name)==h,'Versión de Steam no compatible. Archivo '+name)
+            require((source/name).is_file() and digest(source/name)==h,'Unsupported Steam version. File '+name)
         target.parent.mkdir(parents=True,exist_ok=True)
-        require(shutil.disk_usage(target.parent).free>1600000000,'Se necesitan 1,6 GB libres.')
+        require(shutil.disk_usage(target.parent).free>1600000000,'1.6 GB free space required.')
         with tempfile.TemporaryDirectory(dir=target.parent,prefix='infinity-') as tmp:
             stage=Path(tmp)/'Infinity'
             game=stage/'Versus50'
@@ -250,19 +250,19 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
                 (Path(tmp)/'logo.png').write_bytes(logo)
                 subprocess.run([BASE.parent/'build/Atlas.exe','stage-logo',tmp],check=True)
                 raw=Path(tmp)/'logo.bgra'
-                require(digest(raw)==INDEX['InfinityLogo.bgra'][1],'Logo incompatible.')
+                require(digest(raw)==INDEX['InfinityLogo.bgra'][1],'Incompatible logo.')
                 reuse['InfinityLogo.bgra']=(raw,INDEX['InfinityLogo.bgra'][1])
             if logo or patches:
-                print('Texturas: '+str(int(bool(logo))+15*int(bool(patches))))
+                print('Textures: '+str(int(bool(logo))+15*int(bool(patches))))
             for name,(f,h) in reuse.items():
                 shutil.copyfile(f,game/name)
-                require(digest(game/name)==h,'La copia anterior cambió durante la instalación.')
+                require(digest(game/name)==h,'Previous installation changed during setup.')
             for name in m['base']:
                 if name in reuse:
                     continue
                 shutil.copyfile(source/name,game/name)
-                require(digest(game/name)==m['base'][name],'Steam cambió la instalación durante la copia.')
-            for f in ('orden_steam.py','rutas50.py','preparar50.py','arte50.ps1','LICENSE','build/Infinity.exe'):
+                require(digest(game/name)==m['base'][name],'Steam changed the game during setup.')
+            for f in ('steam_order.py','paths50.py','prepare50.py','artwork50.ps1','LICENSE','build/Infinity.exe'):
                 shutil.copyfile(BASE.parent/f,stage/f)
             shutil.copyfile(BASE.parent/'build/RoAPad_50.dll',game/'RoAPad_50.dll')
             exe=game/'RivalsofAether.exe'
@@ -270,7 +270,7 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
             for provider in ('xinput1_3.dll','xinput1_4.dll'):
                 for enc in ('ascii','utf-16-le'):
                     data=data.replace((provider+'\0').encode(enc),'RoAPad_50.dll\0'.encode(enc))
-            require(sha(data)==m['exe'],'Versión de controles incompatible.')
+            require(sha(data)==m['exe'],'Unsupported controller version.')
             exe.write_bytes(data)
             for f in ('InfinityLogo.bgra','Nebula.bank','Infinity.ico'):
                 if f not in reuse:
@@ -284,7 +284,7 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
             if patches:
                 import io
                 with zipfile.ZipFile(io.BytesIO(patches)) as tex:
-                    require(set(tex.namelist())=={f for f in INDEX if f.endswith('.delta')},'Texturas incompletas.')
+                    require(set(tex.namelist())=={f for f in INDEX if f.endswith('.delta')},'Missing textures.')
                     graphics(game,z,m,Path(tmp),tex)
             elif 'data.win' not in reuse:
                 graphics(game,z,m,Path(tmp))
@@ -300,13 +300,13 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
                    ('1869814191','2108835464','2058032269','2003067816','2249417003','2934718204')):
                 try:
                     subprocess.run([BASE.parent/'build/Title.exe',root,Path(tmp)/'title.bin'],check=True,timeout=60)
-                    (Path(tmp)/'title.bin').rename(game/'aliento.bin')
+                    (Path(tmp)/'title.bin').rename(game/'breathing.bin')
                 except (OSError,subprocess.SubprocessError):
-                    print('Portada opcional no disponible. Se conserva la base.')
+                    print('Optional title art unavailable. Keeping the default.')
             subprocess.run([stage/'build/Infinity.exe','--check'],check=True)
-            (stage/'LEEME.txt').write_text('Joaquin Maker · Infinity beta. Abre build/Infinity.exe con Steam activo y Rivals en modo ventana. Requiere luchadores de Workshop. Para desinstalar cierra el juego y elimina solo esta carpeta.',encoding='utf-8-sig')
+            (stage/'README.txt').write_text('Joaquin Maker · Infinity beta. Open build/Infinity.exe with Steam running and Rivals in windowed mode. Requires Workshop fighters. To uninstall, close the game and remove only this folder.',encoding='utf-8-sig')
             if orbit:
-                subprocess.run([sys.executable,'-X','utf8',stage/'preparar50.py'],cwd=stage,check=True)
+                subprocess.run([sys.executable,'-X','utf8',stage/'prepare50.py'],cwd=stage,check=True)
                 (stage/'.orbit-v1').write_text('JM Studios / Infinity / local',encoding='ascii')
             import time
             for attempt in range(9):

@@ -28,7 +28,7 @@ static void reserve() {
         XINPUT_STATE native = {};
         if (slot == 0 && XInputGetState(1, &native) == ERROR_DEVICE_NOT_CONNECTED) {
             enabled = true;
-            info("Teclado automatico sin mando puerto 0");
+            info("Keyboard automatic without controller port 0");
         }
     }
 }
@@ -50,7 +50,7 @@ static bool key(UINT msg, WPARAM vk, LPARAM l) {
                 slot = available();
             enabled = !enabled && slot < 4;
             clear();
-            info("Teclado F6 activo %d puerto %u", enabled, slot);
+            info("Keyboard F6 enabled %d port %u", enabled, slot);
         }
         return true;
     }
@@ -58,7 +58,7 @@ static bool key(UINT msg, WPARAM vk, LPARAM l) {
         slot = available();
         enabled = slot < 4;
         clear();
-        info("Teclado J puerto %u", slot);
+        info("Keyboard J port %u", slot);
     }
     if (!enabled)
         return false;
@@ -84,7 +84,7 @@ static bool key(UINT msg, WPARAM vk, LPARAM l) {
     case 'Z':
     case 'X':
 #ifdef RITMO_TEST
-        info("Jugada %u %u", UINT(vk), msg);
+        info("Play %u %u", UINT(vk), msg);
 #endif
         if (msg == WM_KEYDOWN && !down[vk])
             pending[vk] = true;
@@ -121,7 +121,7 @@ static void read(XINPUT_STATE *st) {
 #ifdef RITMO_TEST
     static DWORD reported = 0;
     if (reported != packet) {
-        info("Entrada %u %d %d", p.wButtons, x, y);
+        info("Input %u %d %d", p.wButtons, x, y);
         reported = packet;
     }
 #endif

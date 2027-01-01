@@ -19,9 +19,9 @@ static void leaveReady(bool start, DWORD now) {
         sonido::stage(sonido::Bridge);
     if (!start)
         ignoreBack = now + 380;
-    info("Ready %s", start ? "seguir" : "volver");
+    info("Ready %s", start ? "continue" : "back");
 }
-#include "orbita.h"
+#include "orbit.h"
 static void nebula(double t, double reveal, bool exit) {
     static DWORD sky[270][480];
     if (!sky[0][0]) {
@@ -131,7 +131,7 @@ static void crossing(HWND win, DWORD now) {
         if (stableTiles >= 2) {
             bridgeEnd = now;
             sonido::stage(sonido::Normal);
-            info("Mapa estable %lu", age);
+            info("Map stable %lu", age);
         }
     }
     // Fail open on lost focus, cancelled native transition or failed capture.
@@ -172,7 +172,7 @@ static void bar(HWND win, bool ready) {
         sonido::play(sonido::Ready);
         sonido::play(sonido::Hum);
         born = now;
-        info("Ready pantalla completa");
+        info("Ready screen full");
     }
     if (closing && now - closing >= 230) {
         if (proceed) {
@@ -189,7 +189,7 @@ static void bar(HWND win, bool ready) {
             if (returningFromMatch && count >= 2) {
                 armed = now;
                 returningFromMatch = false;
-                info("Retorno READY: entrada preparada %d", count);
+                info("Return READY: input prepared %d", count);
             }
         }
         proceed = false;

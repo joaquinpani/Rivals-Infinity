@@ -124,10 +124,10 @@ static void draw(double t, double out) {
     }
     for (int y = 0; y < 21; y++)
         rect(177 - y / 2, 69 + y, 135, 1, y < 2 || y > 18 ? 0x080516 : 0xffcb53);
-    word("MODO HISTORIA", 239, 76, 1, 0x150b22, true);
+    word("STORY MODE", 239, 76, 1, 0x150b22, true);
     arcade("INFINITY", dx * 2 + 594, 238, 8, 0xffffff, 0x070516);
-    word("DISPONIBLE EN", 220, 157, 2, 0xffffff);
-    word("ENERO DE 2027", 371, 157, 2, 0xffd467);
+    word("AVAILABLE IN", 220, 157, 2, 0xffffff);
+    word("JANUARY 2027", 371, 157, 2, 0xffd467);
     crest(t);
     glint(425, 91, int(4 + 3 * sin(t * 4)));
     for (int j = 0; j < 32; j++) {
@@ -186,13 +186,13 @@ static void open(HWND h) {
     tick(h);
     if (active)
         sonido::play(sonido::Story);
-    info("Historia Infinity aviso %d", active);
+    info("Story Infinity notice %d", active);
 }
 static void dismiss() {
     if (active && !exitAt) {
         exitAt = GetTickCount();
         sonido::play(sonido::StoryClose);
-        info("Historia Infinity OK");
+        info("Story Infinity OK");
     }
 }
 static bool pad(HWND h, DWORD id, XINPUT_STATE *st) {

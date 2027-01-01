@@ -14,22 +14,22 @@ internal static class Infinity {
         foreach (string file in new[] {"RivalsofAether.exe", "RoAPad_50.dll", "data.win",
                                       "splash.png", "Infinity.ico", "InfinityLogo.bgra", "Nebula.bank", "audiogroup2.dat", "audiogroup3.dat"}) {
             if (!File.Exists(Path.Combine(Game, file)))
-                throw new FileNotFoundException("La copia local de Infinity no está preparada. Falta " + file);
+                throw new FileNotFoundException("Local installation incomplete. Missing " + file);
         }
-        if (!File.Exists(Path.Combine(Root, "preparar50.py")))
-            throw new FileNotFoundException("Falta preparar50.py");
+        if (!File.Exists(Path.Combine(Root, "prepare50.py")))
+            throw new FileNotFoundException("Missing prepare50.py");
     }
 
     static void Launch() {
         if (Process.GetProcessesByName("RivalsofAether").Length != 0)
-            throw new InvalidOperationException("Rivals ya está abierto.");
-        var prepare = new ProcessStartInfo("python.exe", "-X utf8 preparar50.py") {
+            throw new InvalidOperationException("Rivals is already running.");
+        var prepare = new ProcessStartInfo("python.exe", "-X utf8 prepare50.py") {
             WorkingDirectory = Root, UseShellExecute = false, CreateNoWindow = true
         };
         using (var catalog = Process.Start(prepare)) {
             catalog.WaitForExit();
             if (catalog.ExitCode != 0)
-                throw new InvalidOperationException("No se pudo preparar el catálogo. Comprueba Steam, Python y PowerShell 7.");
+                throw new InvalidOperationException("Could not build the roster. Check Steam, Python and PowerShell 7.");
         }
         var start = new ProcessStartInfo(Path.Combine(Game, "RivalsofAether.exe")) {
             WorkingDirectory = Game, UseShellExecute = false

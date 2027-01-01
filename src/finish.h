@@ -25,7 +25,7 @@ static void goEffect(HWND win, DWORD now) {
                         similar(px(x + step * 2, y), 0xffce65, 22)) {
                         goAt = now;
                         sonido::play(sonido::Burst);
-                        info("Infinity combate");
+                        info("Infinity battle");
                         break;
                     }
             }

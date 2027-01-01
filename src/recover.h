@@ -3,7 +3,7 @@ static int identifyCard(int slotIndex) {
     static vector<DWORD> refs;
     if (refs.empty()) {
         FILE *f = nullptr;
-        if (fopen_s(&f, "trajes.bin", "rb"))
+        if (fopen_s(&f, "outfits.bin", "rb"))
             return -1;
         refs.resize(order.size() * 7344);
         bool ok = fread(refs.data(), 4, refs.size(), f) == refs.size();

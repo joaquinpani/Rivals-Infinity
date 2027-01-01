@@ -22,7 +22,7 @@ void drawCpuMenu() {
     RECT area = {0, 0, 960, 198};
     SetDCBrushColor(dc, ink);
     FillRect(dc, &area, brush);
-    label(480, 39, L"ELIGE UNA CPU", white, big);
+    label(480, 39, L"SELECT A CPU", white, big);
     for (int i = 0; i < 4; i++) {
         int x = 8 + i * 240;
         bool lock = cpuState[i] == 1, sel = cpuMenu == i;
@@ -96,9 +96,9 @@ void drawCpuMenu() {
         swprintf_s(title, L"%s %d", lock ? L"P" : L"CPU", i + 1);
         label(x + 64, 88, title, accent, big);
         label(x + 112, 151,
-              lock               ? L"JUGADOR"
-              : cpuState[i] == 2 ? L"CAMBIAR PERSONAJE"
-                                 : L"ACTIVAR",
+              lock               ? L"PLAYER"
+              : cpuState[i] == 2 ? L"CHANGE FIGHTER"
+                                 : L"ENABLE",
               sel ? ink : accent, captionFont);
         RestoreDC(dc, saved);
         auto outline = CreatePen(PS_SOLID, sel ? 5 : 3, tints[i]);

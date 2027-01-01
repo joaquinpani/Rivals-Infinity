@@ -1,5 +1,5 @@
 from installer.setup import *
-from preparar50 import roster,active_file
+from prepare50 import snapshot,active_file
 
 def main():
     command=sys.argv[1]
@@ -12,11 +12,11 @@ def main():
         m=json.loads(z.read('manifest.json'))
     for name in ['RivalsofAether.exe','data.win']:
         require((source/name).is_file() and digest(source/name)==m['base'][name],
-                'Elige la carpeta original de Rivals of Aether 2.1.9.1 de Steam.')
-    require(shutil.which('pwsh'),'Instala PowerShell 7 para continuar.')
-    n=len(roster(active_file()))
-    require(n>0,'Descarga al menos un luchador de Steam Workshop.')
-    print(f'{n} luchadores detectados')
+                'Select the original Steam folder for Rivals of Aether 2.1.9.1.')
+    require(shutil.which('pwsh'),'Install PowerShell 7 to continue.')
+    n=len(snapshot(active_file())[0])
+    require(n>0,'Download at least one Workshop fighter.')
+    print(f'{n} fighters found')
     if command=='check':
         stage=lite_stage()
         if stage:

@@ -16,11 +16,11 @@ A fan-made mod for local matches in Rivals of Aether. Bring your Steam Workshop 
 
 **The full mod requires a separate installation.** Subscribing to the Workshop item alone does not install the character selector, battle intros or music.
 
-**[Download Orbit for Windows](https://github.com/joaquinpani/Rivals-Infinity/releases/latest)** — the graphical installer offers full or light installation and can locate the game. For manual installation, extract the beta 04 ZIP and run `Instalar.cmd` without Orbit.
+**[Download Orbit for Windows](https://github.com/joaquinpani/Rivals-Infinity/releases/latest)** — the graphical installer offers full or light installation and can locate the game. For manual installation, extract the ZIP and run `Install.cmd` (called `Instalar.cmd` in beta 04) without Orbit.
 
 **Requirements:** Rivals of Aether 2.1.9.1 on Steam for Windows, 1.6 GB free, Python 3.10 or later, PowerShell 7 and at least one Workshop fighter. Keep Steam open and close Rivals after configuring it in windowed mode.
 
-[Installation & removal guide (Spanish)](LEEME.md) · [Tests](PRUEBAS.md) · [Report an issue](https://github.com/joaquinpani/Rivals-Infinity/issues)
+[Installation & removal guide](INSTALL.md) · [Tests](TESTS.md) · [Report an issue](https://github.com/joaquinpani/Rivals-Infinity/issues)
 
 ## Features
 
@@ -52,4 +52,4 @@ Rivals Infinity is by Joaquín Pani (Joaquín Maker), on behalf of JM Studios. R
 
 AI tools assisted the development of parts of the selector code, graphics, animations and documentation. The creator chose the changes, tested versions and refined the results.
 
-[Resource credits](CREDITOS.md) · [Build instructions](DESARROLLO.md) · [GPL-3.0 license](LICENSE). Audio uses, among other sources, VSCO 2 Community Edition samples by Versilian Studios. Third-party works remain the property of their respective owners.
+[Resource credits](CREDITS.md) · [Build instructions](DEVELOPMENT.md) · [GPL-3.0 license](LICENSE). Audio uses, among other sources, VSCO 2 Community Edition samples by Versilian Studios. Third-party works remain the property of their respective owners.

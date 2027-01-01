@@ -1,7 +1,7 @@
 #pragma once
 // Title only. A tiny patch of blue on the left edge of the ledge identifies
 // the settled foreground. The original foreground stays visible as fallback.
-#include "pieJM.h"
+#include "credits.h"
 void breatheTitle() {
     static HWND panel = nullptr;
     static DWORD due = 0, begin = 0;
@@ -26,7 +26,7 @@ void breatheTitle() {
         if (showing) {
             ShowWindow(panel, SW_HIDE);
             showing = false;
-            info("Portada oculta");
+            info("Title hidden");
         }
     };
     if (!h || inside || pulse::shutters::armed || pulse::armed || story::active ||
@@ -60,7 +60,7 @@ void breatheTitle() {
     if (!settled)
         return;
     if (!pixels) {
-        HANDLE f = CreateFileW(L"aliento.bin", GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0,
+        HANDLE f = CreateFileW(L"breathing.bin", GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, 0,
                                nullptr);
         if (f == INVALID_HANDLE_VALUE) {
             failed = true;
@@ -111,8 +111,8 @@ void breatheTitle() {
     if (ok && !showing) {
         ShowWindow(panel, SW_SHOWNOACTIVATE);
         showing = true;
-        info("Portada respiracion");
+        info("Title breathing");
     }
     if (frameNo == 24 || frameNo == 52)
-        info("Aliento %d", frameNo);
+        info("Breath %d", frameNo);
 }

@@ -73,14 +73,14 @@ static void match(int j) {
             flat++;
     if (flat >= 2 && flat * 2 >= int(out.size()))
         out.clear();
-    info("Traje P%d ancla %d,%d coincidencias %d/%d cambios %u", slot[j] + 1, bx - ox, by, best, total,
+    info("Outfit P%d anchor %d,%d matches %d/%d changes %u", slot[j] + 1, bx - ox, by, best, total,
          (unsigned)out.size());
 }
 } // namespace suits
 // Some CPU cards have no cyan colour button. Check the artwork itself.
 static bool loadedCard(int slotIndex, int choice) {
     FILE *f = nullptr;
-    if (choice < 0 || fopen_s(&f, "trajes.bin", "rb"))
+    if (choice < 0 || fopen_s(&f, "outfits.bin", "rb"))
         return false;
     bool ok = !fseek(f, long(choice * sizeof suits::ref), SEEK_SET) &&
               fread(suits::ref, sizeof suits::ref, 1, f) == 1;
@@ -107,7 +107,7 @@ static void readSuits(HWND win) {
     if (!frame.capture(win, false) || frame.mark() < 12)
         return;
     FILE *f = nullptr;
-    if (fopen_s(&f, "trajes.bin", "rb"))
+    if (fopen_s(&f, "outfits.bin", "rb"))
         return;
     for (int j = 0; j < count; j++) {
         if (!fseek(f, long(pick[j] * sizeof suits::ref), SEEK_SET) &&

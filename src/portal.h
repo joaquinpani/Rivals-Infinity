@@ -207,7 +207,7 @@ void update(HWND win, bool active) {
             SetBkMode(mem, TRANSPARENT);
             SetTextColor(mem, RGB(194, 249, 255));
             SetTextAlign(mem, TA_CENTER);
-            TextOutW(mem, size.cx / 2, size.cy * 84 / 100, L"CARGANDO INFINITY", 17);
+            TextOutW(mem, size.cx / 2, size.cy * 84 / 100, L"LOADING INFINITY", 16);
         }
         BOOL ok =
             UpdateLayeredWindow(g.h, dc, &dst, &size, mem, &src, pulse::key, nullptr, ULW_COLORKEY);

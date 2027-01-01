@@ -1,4 +1,4 @@
-#include "lista.h"
+#include "roster.h"
 const WORD OK = 4096, BACK = 8192, NEXT = 512, PREV = 256, UP = 1, DOWN = 2, LEFT = 4, RIGHT = 8;
 
 const WORD MENU = 16, VIEW = 32, XKEY = 16384, YKEY = 32768;
@@ -34,9 +34,9 @@ DWORD serial = 0, scanAt = 0, fastUntil = 0;
 int leader = 0, robots = -1, misses = 0;
 bool inside = false;
 int savedSlot[4] = {-1, -1, -1, -1}, chosen[4] = {0, 2, 4, 6};
-#include "pulso.h"
+#include "pulse.h"
 #include "portal.h"
-#include "historia.h"
+#include "story.h"
 bool canStart();
 bool startClick(HWND h, UINT msg, WPARAM wp, LPARAM l) {
     if (story::input(h, msg, wp, l))
@@ -238,7 +238,7 @@ int identify(int expected) {
             score = q;
         }
     }
-    info("Pagina detectada %d calidad %d", best + 1, score);
+    info("Page detected %d quality %d", best + 1, score);
     return best;
 }
 void pulsePages(int from, int to) {
@@ -272,7 +272,7 @@ void assignPad(int id, int slot, DWORD now, bool joining) {
     c.moved = joining;
     c.check = now + 210;
     savedSlot[id] = slot;
-    info("Mando %d -> P%d%s", id, slot + 1, joining ? " entrar" : "");
+    info("Controller %d -> P%d%s", id, slot + 1, joining ? " join" : "");
 }
 bool enterRoom(HWND win, int id, DWORD now, WORD keys) {
     if (keys & (OK | MENU))
@@ -298,7 +298,7 @@ bool enterRoom(HWND win, int id, DWORD now, WORD keys) {
             queue.clear();
         cpuMenu = robots = -1;
         pulse::ignoreBack = 0;
-        info("Retorno Versus: selector reactivado");
+        info("Return Versus: selector reactivated");
     }
     for (int i = 0; i < 4; i++) {
         activeSlot = i;
@@ -382,7 +382,7 @@ void pickBot(Player &c, int slot) {
                      int(order.size()) - 1);
     if (lastPick[slot] >= 0)
         setPage(c, c.choice / 50);
-    info("P%d configura CPU %d", c.slot + 1, slot + 1);
+    info("P%d configures CPU %d", c.slot + 1, slot + 1);
 }
 void releaseBot(Player &c) {
     cpuMenu = -1;
@@ -432,7 +432,7 @@ void restore(Player &c, HWND win, const char *why) {
     refresh(win);
 }
 void reposition(Player &c) {
-    // El cursor se envuelve horizontalmente. Arriba se detiene, sin cambiar de columna.
+    // El cursor se envuelve horizontalmente. Arriba se detiene, sin cambiar de column.
     ++c.tries;
     seq.clear();
     push(0x4100, 56, 5);
@@ -443,7 +443,7 @@ void reposition(Player &c) {
 void startPick(Player &c, HWND win) {
     c.attempts = c.tries = c.confirmRetries = 0;
     seq.clear();
-    info("P%d elegir %d -> %d", c.target + 1, c.choice, order[c.choice]);
+    info("P%d select %d -> %d", c.target + 1, c.choice, order[c.choice]);
     if (c.moved)
         reposition(c);
     else {
@@ -490,7 +490,7 @@ void arena(Player &c, HWND win, DWORD now, WORD edge) {
             c.moved |= !ready;
             c.entered = now;
             c.repeat = now + 180;
-            info("P%d fin Playtest", c.slot + 1);
+            info("P%d end Playtest", c.slot + 1);
             refresh(win);
         }
     } else
@@ -611,7 +611,7 @@ void progress(Player &c, HWND win, XINPUT_GAMEPAD &p, WORD edge) {
             p.wButtons = BACK;
         if (inside) {
             sonido::play(sonido::Back);
-            restore(c, win, "cancelado");
+            restore(c, win, "canceled");
         }
         return;
     }
@@ -623,14 +623,14 @@ void progress(Player &c, HWND win, XINPUT_GAMEPAD &p, WORD edge) {
             return;
         }
         int goal = order[c.choice], pg = goal / 4, row = goal % 4, cur = rowActive();
-        info("P%d fase %d fila %d", c.target + 1, c.mode, cur);
+        info("P%d phase %d row %d", c.target + 1, c.mode, cur);
         if (c.mode == MOVING) {
             if (cur < 0) {
                 if (!c.tries) {
                     reposition(c);
                     return;
                 }
-                restore(c, win, "sin lista");
+                restore(c, win, "without list");
                 return;
             }
             c.parked = true;
@@ -641,14 +641,14 @@ void progress(Player &c, HWND win, XINPUT_GAMEPAD &p, WORD edge) {
             c.mode = LIST;
         } else if (c.mode == LIST) {
             if (cur < 0) {
-                restore(c, win, "lista fuera de foco");
+                restore(c, win, "list out of focus");
                 return;
             }
             int got = identify(pg);
             if (got != pg) {
                 if (++c.attempts > 2) {
                     p.wButtons = BACK;
-                    restore(c, win, "pagina no identificada");
+                    restore(c, win, "page not identified");
                     return;
                 }
                 pulsePages(got, pg);
@@ -661,7 +661,7 @@ void progress(Player &c, HWND win, XINPUT_GAMEPAD &p, WORD edge) {
             c.mode = VERIFY;
         } else if (c.mode == VERIFY) {
             // Rivals puede ignorar A mientras carga los sprites de otro jugador.
-            // Esperar sin gastar reintentos y verificar de nuevo la fila al continuar.
+            // Esperar sin gastar reintentos y verificar de nuevo la row al continuar.
             static DWORD lastConfirm = 0;
             if (lastConfirm && GetTickCount() - lastConfirm < 850) {
                 push(0, 6, 0);
@@ -671,7 +671,7 @@ void progress(Player &c, HWND win, XINPUT_GAMEPAD &p, WORD edge) {
             if (cur != row || q < 25 * (min(4, int(order.size()) + 1 - 4 * pg) - (pg == 0 ? 1 : 0))) {
                 if (cur >= 0)
                     p.wButtons = BACK;
-                restore(c, win, "fila no verificada");
+                restore(c, win, "row not verified");
                 return;
             }
             lastConfirm = GetTickCount();
@@ -686,11 +686,11 @@ void progress(Player &c, HWND win, XINPUT_GAMEPAD &p, WORD edge) {
                     return;
                 }
                 p.wButtons = BACK;
-                restore(c, win, "confirmacion pendiente");
+                restore(c, win, "confirmation pending");
                 return;
             }
             c.poll = 0;
-            info("P%d confirmado %d", c.target + 1, goal);
+            info("P%d confirmed %d", c.target + 1, goal);
             chosen[c.target] = c.choice;
             artPick[c.target] = lastPick[c.target] = c.choice;
             if (c.target != c.slot)
@@ -825,7 +825,7 @@ void versus(DWORD id, XINPUT_STATE *st) {
                             who.homeChoice = who.choice = found;
                         }
 
-                        info("Ficha recuperada P%d indice %d", q + 1, found);
+                        info("Card restored P%d index %d", q + 1, found);
                     }
                 }
             }
@@ -838,7 +838,7 @@ void versus(DWORD id, XINPUT_STATE *st) {
             }
     }
     if (pulse::returningFromMatch && !pulse::press && (p.wButtons & MENU) && !(c.old & MENU)) {
-        info("Retorno Start listo=%d fichas=%d,%d,%d,%d modos=%d,%d,%d,%d", int(canStart()), artPick[0],
+        info("Return Start ready=%d cards=%d,%d,%d,%d modes=%d,%d,%d,%d", int(canStart()), artPick[0],
              artPick[1], artPick[2], artPick[3], pads[0].mode, pads[1].mode, pads[2].mode, pads[3].mode);
     }
     if (!pulse::press && (p.wButtons & MENU) && canStart()) {

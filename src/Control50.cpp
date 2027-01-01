@@ -10,7 +10,7 @@
 using namespace std;
 void info(const char *fmt, ...) {
     FILE *file = nullptr;
-    if (fopen_s(&file, "versus50.log", "a") == 0) {
+    if (fopen_s(&file, "versus50.log", "to") == 0) {
         fprintf(file, "%u ", GetTickCount());
         va_list ap;
         va_start(ap, fmt);
@@ -26,7 +26,7 @@ HWND gameWindow() {
     GetWindowThreadProcessId(h, &pid);
     return pid == GetCurrentProcessId() ? h : nullptr;
 }
-#include "teclado50.h"
+#include "keyboard50.h"
 #include <commctrl.h>
 #pragma comment(lib, "Comctl32.lib")
 bool startClick(HWND, UINT, WPARAM, LPARAM);
@@ -112,12 +112,12 @@ void fullscreen50() {
             return;
         }
         observed = true;
-        info("Estable %ld x %ld en %ld,%ld", r.right, r.bottom, pos.x, pos.y);
+        info("Stable %ld x %ld at %ld,%ld", r.right, r.bottom, pos.x, pos.y);
         return;
     }
     windowIdentity(h);
     fitted = true;
-    info("Ajustar limites %d", SetWindowSubclass(h, monitorSize, 50, 0));
+    info("Adjust bounds %d", SetWindowSubclass(h, monitorSize, 50, 0));
     RECT outer = {};
     GetWindowRect(h, &outer);
     int dx = pos.x - outer.left, dy = pos.y - outer.top;
@@ -125,14 +125,14 @@ void fullscreen50() {
     SetWindowPos(h, HWND_TOP, b.left - dx, b.top - dy, w + borderX, ht + borderY,
                  SWP_NOSENDCHANGING | SWP_NOACTIVATE);
     GetClientRect(h, &r);
-    info("Pantalla sin bordes %ld x %ld, monitor %d x %d", r.right, r.bottom, w, ht);
+    info("Screen without borders %ld x %ld, monitor %d x %d", r.right, r.bottom, w, ht);
 }
 void CALLBACK fitToDisplay(HWND, UINT, UINT_PTR, DWORD) {
     fullscreen50();
 }
-#include "sonido50.h"
-#include "galeria50.h"
-#include "aliento.h"
+#include "sound50.h"
+#include "gallery50.h"
+#include "breathing.h"
 extern "C" DWORD WINAPI GameState(DWORD id, XINPUT_STATE *st) {
     if (!id)
         sonido::init();
@@ -161,7 +161,7 @@ extern "C" DWORD WINAPI GameState(DWORD id, XINPUT_STATE *st) {
             keyboard50::clear();
             keyboard50::slot = keyboard50::available();
             keyboard50::enabled = keyboard50::enabled && keyboard50::slot < 4;
-            info("Puerto fisico recuperado %u teclado %u", id, keyboard50::slot);
+            info("Port physical restored %u keyboard %u", id, keyboard50::slot);
         } else {
             keyboard50::read(st);
             if (keyboard50::enabled)
@@ -172,7 +172,7 @@ extern "C" DWORD WINAPI GameState(DWORD id, XINPUT_STATE *st) {
     if (result == ERROR_SUCCESS) {
         static bool active[4] = {};
         if (!active[id]) {
-            info("Mando fisico conectado %u", id);
+            info("Controller physical connected %u", id);
             active[id] = true;
         }
         versus(id, st);

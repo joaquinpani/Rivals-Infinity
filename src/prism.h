@@ -1,4 +1,4 @@
-#include "miradas.h"
+#include "glances.h"
 // Inside pulse. Pixel lettering and full-bleed, slanted player cuts.
 struct Hero {
     DWORD image[400 * 350];
@@ -26,12 +26,12 @@ static void prepareHeroes() {
     vector<string> names;
     vector<unsigned long long> ids;
     FILE *f = nullptr;
-    if (!fopen_s(&f, "Posiciones.txt", "rb")) {
+    if (!fopen_s(&f, "Positions.txt", "rb")) {
         char row[4096];
         bool start = false;
         while (fgets(row, sizeof row, f)) {
             if (!start) {
-                start = strstr(row, "ID de Workshop") != nullptr;
+                start = strstr(row, "ID of Workshop") != nullptr;
                 continue;
             }
             string s(row);
@@ -64,7 +64,7 @@ static void prepareHeroes() {
         if (!atlas) {
             FILE *fp = nullptr;
             fill_n(suits::ref, 7344, 0);
-            if (!fopen_s(&fp, "trajes.bin", "rb")) {
+            if (!fopen_s(&fp, "outfits.bin", "rb")) {
                 if (fseek(fp, long(idx * sizeof suits::ref), SEEK_SET) ||
                     fread(suits::ref, sizeof suits::ref, 1, fp) != 1)
                     fill_n(suits::ref, 7344, 0);
@@ -106,7 +106,7 @@ static void prepareHeroes() {
                 ++painted;
                 white += suits::diff(c, 0xffffff) < 10;
             }
-        info("Retrato P%d indice %d atlas %d pixeles %d blancos %d", slot[j] + 1, idx, atlas, painted,
+        info("Portrait P%d index %d atlas %d pixels %d whites %d", slot[j] + 1, idx, atlas, painted,
              white);
         if (!painted) {
             l = 0;

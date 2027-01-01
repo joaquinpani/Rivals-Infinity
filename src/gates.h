@@ -188,7 +188,7 @@ static void update(HWND win, DWORD now) {
                 seen = true;
                 init();
                 forge();
-                info("Podio Infinity");
+                info("Podium Infinity");
             }
             return;
         }
@@ -207,7 +207,7 @@ static void update(HWND win, DWORD now) {
         if (dark < 38) {
             if (monitor50::view.mark() >= 16) {
                 seen = armed = false;
-                info("Salida directa sin cierre tardio");
+                info("Exit direct without closing late");
             }
             return;
         }
@@ -223,7 +223,7 @@ static void update(HWND win, DWORD now) {
         sonido::play(sonido::Door);
         start = GetTickCount();
         now = start;
-        info("Cierre resultados Infinity");
+        info("Close results Infinity");
     }
     if (now - start >= 2800) {
         hide();

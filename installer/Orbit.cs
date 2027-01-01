@@ -80,7 +80,7 @@ class Orbit:Form {
   var label=Txt("INFINITY LITE  /  COPIA ANTERIOR",32,400,300,21,13,muted,true);
   prior=Txt("",32,421,465,26,14,Color.White,false);chooseOld=Btn("Buscar",510,406,124,36,surface);
   var heading=Txt("STEAM WORKSHOP",32,408,220,23,13,muted,true);
-  steam=Txt("Buscando luchadores…",32,430,462,33,18,Color.White,true);
+  steam=Txt("Buscando fighters…",32,430,462,33,18,Color.White,true);
   refresh=Btn("Comprobar",510,415,124,40,surface);
   primary=Btn("Instalar Infinity",32,483,381,50,mint);remove=Btn("Desinstalar",425,483,209,50,surface);
   var note=Txt("Necesitas el juego de Steam, Python 3.10 o superior y PowerShell 7.",32,544,607,27,14,muted,false);
@@ -137,7 +137,7 @@ class Orbit:Form {
  string oldForRun="";
  async Task Run(bool install){
  oldForRun=lite.Checked?previous:"";
- if(busy)return;busy=true;ok=false;UpdateUI();state.Text=install?"Instalando…":"Comprobando…";steam.Text=install?"Preparando el catálogo…":"Buscando luchadores…";
+ if(busy)return;busy=true;ok=false;UpdateUI();state.Text=install?"Instalando…":"Comprobando…";steam.Text=install?"Preparando el catálogo…":"Buscando fighters…";
  try{var result=await Task.Run(()=>{
  if(!Directory.Exists(temp)){Directory.CreateDirectory(temp);using(var z=new ZipArchive(Data("pack"),ZipArchiveMode.Read))z.ExtractToDirectory(temp);}
  if(source.Length==0||!Directory.Exists(source))source=Python("orbit.py find");
@@ -148,7 +148,7 @@ class Orbit:Form {
  }
  steam.Text=result.Split('\n')[0].Trim();ok=true;Save();
  if(install && oldForRun.Length>0){
-  foreach(string line in result.Split('\n'))if(line.StartsWith("Reutilizados:")||line.StartsWith("Texturas:"))steam.Text+="  ·  "+line.Trim();
+  foreach(string line in result.Split('\n'))if(line.StartsWith("Reused:")||line.StartsWith("Textures:"))steam.Text+="  ·  "+line.Trim();
  }
  }
  catch(Exception e){
