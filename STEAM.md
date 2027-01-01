@@ -1,9 +1,7 @@
-> **Please pause Orbit installation pending [security review](SECURITY.md).**
-
 # Steam Workshop
 
-[Infinity Lite](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080) is a Workshop stage. Subscribing alone does not install the complete Windows mod. Use [Orbit](README.md#download--installation) for the roster, battle intros and music.
+[Infinity Lite](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080) es un escenario. Para usar el catálogo de luchadores, las presentaciones y la música necesitas la [instalación de Infinity](INSTALL.md). Consulta el [aviso de seguridad](README.md#aviso-de-seguridad) si recibes una advertencia.
 
-Subscribe to at least one [Workshop fighter](https://steamcommunity.com/app/383980/workshop/). You can use your own selection. The [six title examples](CREDITS.md) are optional and are never bundled. Orbit checks the local subscription list, downloads and fighter artwork. Only verified assets can be reused from Lite.
+Suscríbete al menos a [un luchador](https://steamcommunity.com/app/383980/workshop/) y espera a que Steam termine la descarga. Puedes elegir los personajes que quieras. Las [seis siluetas del título](CREDITS.md) son opcionales. El proyecto no distribuye los paquetes de esos personajes.
 
-If a file is missing, check the item ID in the error, finish Steam downloads, run Rivals once, then close it and check again. Include the item ID and exact filename in your [report](https://github.com/joaquinpani/Rivals-Infinity/issues). Remove personal paths before posting.
+Si falta un archivo, busca el ID del elemento en el mensaje de error. Revisa las descargas de Steam, inicia Rivals una vez y ciérralo. Si el problema continúa, incluye el ID y el nombre del archivo en [tu informe](https://github.com/joaquinpani/Rivals-Infinity/issues/new). Oculta las rutas personales de las capturas.

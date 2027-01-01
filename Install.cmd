@@ -17,7 +17,7 @@ where python.exe >nul 2>&1 || goto missing
 where pwsh.exe >nul 2>&1 || goto missing
 set "DEST=%LOCALAPPDATA%\Joaquin Maker\Rivals Infinity Beta 04"
 if /i "%~1"=="--test" set "DEST=%~2"
-python.exe -X utf8 installer\setup.py "%DEST%" "Infinity-recursos.zip" e87b5418881b6e367d9e4250f6cbafd093ba9b075ab71ec753e856f0826b0e90
+python.exe -I -S -B -X utf8 installer\setup.py "%DEST%" "Infinity-recursos.zip" e87b5418881b6e367d9e4250f6cbafd093ba9b075ab71ec753e856f0826b0e90
 if errorlevel 1 goto failed
 echo Verified. Open Infinity.exe in the build folder.
 if /i "%~1"=="--test" exit /b 0

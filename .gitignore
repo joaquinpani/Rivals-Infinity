@@ -43,3 +43,8 @@
 /workshop/
 /media/orbit.gif
 
+
+!/tests/*.py
+!/media/audio/
+!/media/audio/void.mp3
+!/installer/render_portal.py

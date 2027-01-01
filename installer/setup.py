@@ -2,8 +2,8 @@
 import hashlib, json, os, re, shutil, struct, subprocess, sys, tempfile, urllib.request, zipfile
 from pathlib import Path
 BASE = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE.parent))
-from paths50 import steam_root, libraries, workshop
+sys.path.append(str(BASE.parent))
+from paths50 import steam_root, libraries, workshop, powershell
 
 def require(ok, reason):
     if not ok:
@@ -162,7 +162,12 @@ def get_pack(path, expected, temp):
         print('Downloading fallback package from GitHub.')
         try:
             with urllib.request.urlopen(DOWNLOAD, timeout=90) as src, downloaded.open('xb') as dst:
-                shutil.copyfileobj(src,dst)
+                require(src.geturl().startswith('https://'),'Insecure download redirect.')
+                limit=64*1024*1024
+                while block:=src.read(1024*1024):
+                    limit-=len(block)
+                    require(limit>=0,'Download exceeds the resource limit.')
+                    dst.write(block)
         except OSError as e:
             raise ValueError('Download failed. Put Infinity-recursos.zip beside Install.cmd and retry.') from e
         require(digest(downloaded)==expected,'Download verification failed.')
@@ -190,8 +195,9 @@ def stage_assets(folder):
         try:
             path=folder/name
             if path.is_file() and path.stat().st_size<=limit:
-                b=path.read_bytes()
-                if sha(b)==checksum:
+                with path.open('rb') as stream:
+                    b=stream.read(limit+1)
+                if len(b)<=limit and sha(b)==checksum:
                     return b
         except OSError:
             pass
@@ -205,6 +211,13 @@ def lite_stage():
             if folder.name.isdecimal() and any(stage_assets(folder)):
                 return folder
     return None
+
+def record_components(stage):
+    # Keep this order in sync with Infinity.CheckComponents.
+    files = ('prepare50.py', 'steam_order.py', 'paths50.py', 'artwork50.ps1',
+             'Versus50/RoAPad_50.dll')
+    (stage/'.orbit-components').write_text(
+        ''.join(digest(stage/name)+'\n' for name in files), encoding='ascii')
 
 def install(target,pack,expected,source=None,previous=None,orbit=False):
     source=(source or game_dir()).resolve()
@@ -231,7 +244,7 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
         require(reuse,'No compatible files. Choose another Infinity installation or use full mode.')
         print('Reused: '+str(len(reuse)))
     require(not target.exists(),'Destination exists. Choose a new folder.')
-    require(shutil.which('pwsh') and sys.version_info>=(3,10),'PowerShell 7 and Python 3.10 or newer required.')
+    require(powershell() and sys.version_info>=(3,10),'PowerShell 7 and Python 3.10 or newer required.')
     for lib in libraries(steam_root()):
         require(not target.resolve().is_relative_to((lib/'steamapps').resolve()),'Choose a folder outside Steam.')
     with tempfile.TemporaryDirectory() as cache, zipfile.ZipFile(get_pack(pack,expected,Path(cache))) as z:
@@ -303,10 +316,12 @@ def install(target,pack,expected,source=None,previous=None,orbit=False):
                     (Path(tmp)/'title.bin').rename(game/'breathing.bin')
                 except (OSError,subprocess.SubprocessError):
                     print('Optional title art unavailable. Keeping the default.')
+            if orbit:
+                record_components(stage)
             subprocess.run([stage/'build/Infinity.exe','--check'],check=True)
             (stage/'README.txt').write_text('Joaquin Maker · Infinity beta. Open build/Infinity.exe with Steam running and Rivals in windowed mode. Requires Workshop fighters. To uninstall, close the game and remove only this folder.',encoding='utf-8-sig')
             if orbit:
-                subprocess.run([sys.executable,'-X','utf8',stage/'prepare50.py'],cwd=stage,check=True)
+                subprocess.run([sys.executable,'-I','-S','-B','-X','utf8',stage/'prepare50.py'],cwd=stage,check=True)
                 (stage/'.orbit-v1').write_text('JM Studios / Infinity / local',encoding='ascii')
             import time
             for attempt in range(9):

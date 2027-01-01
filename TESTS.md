@@ -1,23 +1,31 @@
-# Local testing
+# Pruebas de Orbit 2.0.1
 
-## Orbit 2.0 candidate
+Se probó el instalador cuya huella empieza por `a2ab91de` en Windows 11 Home. La [huella completa](SECURITY.md) identifica la compilación. Las pruebas de funcionamiento no sustituyen el análisis antivirus.
 
-The English setup engine completed a temporary full installation with 107 fighters across three pages. The circular menu opened, Full mode reached Ready, and both layouts rendered. All 1,024 icon scores matched. Run `python -m unittest discover -s tests` to check that an unavailable subscription before a valid fighter does not stop roster generation.
+## Instalación completa en una carpeta temporal
 
-Gameplay, desktop shortcut placement, uninstall and a clean second PC remain unverified. See [the security notice](SECURITY.md) before considering installation.
+Se cargó el ejecutable compilado y se invocaron directamente sus métodos de extracción y verificación de intérpretes. Con los scripts del paquete se ejecutaron la búsqueda del juego, la comprobación previa y la instalación completa. Se omitieron los clics de la interfaz.
 
-## Orbit 1.2.0
+| Comprobación | Resultado |
+|---|---|
+| Archivos originales de Steam | 175 huellas coincidieron con el manifiesto antes y después |
+| Catálogo real de Workshop | 107 luchadores, tres páginas |
+| Copia temporal | 209 entradas entre archivos y carpetas |
+| Comprobación del lanzador | Infinity.exe --check finalizó correctamente |
+| Pruebas de Python y C# | 20 superadas, sin omisiones |
+| Comparación de iconos en C++ | 1.024 puntuaciones idénticas |
 
-Local Lite stage files with and without the texture ZIP produced the same seven verified files as full setup. The roster contained 107 fighters across three pages. Steam delivery on another machine remains unverified.
+Tres imágenes de un personaje tenían dañado el perfil opcional de color. La prueba inicial se detuvo. Tras omitir ese bloque en la copia temporal, se completó la instalación. No se editaron las imágenes de Workshop.
 
-## Orbit 1.1.0
+Quedaron fuera de esta prueba una partida completa, la interacción gráfica, la creación real del acceso directo, la papelera, el modo Lite y un segundo equipo. El compilador avisó sobre la función obsoleta XInputEnable.
 
-Windows, Steam online, Rivals 2.1.9.1, Python 3.14 and PowerShell 7.7.1. Both layouts were inspected. The roster contained 107 fighters on three pages.
+## Repetir las pruebas automatizadas
 
-Two temporary destinations included one with spaces and accents. Full setup took 13.5 seconds. Light setup reused seven files in 11.3 seconds. SHA-256 matched for all 206 files excluding Python caches. Timings vary.
+Desde una copia del proyecto con las [herramientas de compilación](DEVELOPMENT.md), ejecuta en PowerShell lo siguiente.
 
-Setup rejected occupied destinations, folders inside the original game and a modified base copy. Uninstall through the interface, gameplay, Steam Deck, online play and other computers were untested.
+```powershell
+.\build.cmd test
+python -I -S -B -c "import sys,unittest;sys.path.append('.');unittest.main(module=None,argv=['tests','discover','-s','tests','-v'])"
+```
 
-## Portal interface preview
-
-The interface compiled against .NET Framework. A UI-only preview rendered the start screen, explicit English selection, sample paths and the flight sequence. No game installation or desktop shortcut was created by this preview. The hashes in SECURITY.md refer to earlier binaries.
+La batería usa datos temporales, simula la descarga de respaldo y ejecuta el generador de PowerShell con imágenes de prueba. Comprueba la integridad de PNG, el manejo de enlaces y respaldos, los cambios de suscripción y la validación de paquetes. La instalación completa descrita arriba fue una prueba adicional con Steam.

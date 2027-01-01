@@ -1,14 +1,27 @@
-> **Please pause Orbit installation pending [security review](SECURITY.md).**
+# Instalar y quitar Rivals Infinity
 
-# Installing Rivals Infinity on Windows
+> [¿Windows o VirusTotal te muestra una alerta?](README.md#aviso-de-seguridad) Si el antivirus bloquea el archivo, déjalo en cuarentena y consulta el aviso antes de continuar.
 
-Use the Steam edition of Rivals of Aether 2.1.9.1, 1.6 GB of free space, [Python 3.10+](https://www.python.org/downloads/windows/) and [PowerShell 7](https://github.com/PowerShell/PowerShell/releases). Both python and pwsh must be on PATH.
+## Antes de empezar
 
-1. Open Steam, subscribe to a compatible Workshop fighter, and wait for downloads. Launch Rivals once, select windowed mode and English in the base game, then quit Rivals. Leave Steam running.
-2. Open [Orbit](https://github.com/joaquinpani/Rivals-Infinity/releases/latest). Select Full for a first installation. Light can reuse verified assets from Infinity Lite or a previous installation. Pick an empty destination outside Steam.
-3. For manual setup, extract the full ZIP and run Install.cmd (Instalar.cmd in beta 04). The light ZIP accepts Infinity-recursos.zip beside the script, verified local Workshop files or the fallback download.
-4. Launch build/Infinity.exe from the new installation. It refreshes the roster from your subscriptions. You can add it to Steam as a non-Steam game.
+- Usa Windows y *Rivals of Aether* 2.1.9.1 de Steam. Reserva al menos 1,6 GB libres y espacio temporal para generar las imágenes.
+- Instala [Python 3.10 o posterior](https://www.python.org/downloads/windows/) y [PowerShell 7](https://github.com/PowerShell/PowerShell/releases). Orbit busca copias firmadas de ambos programas.
+- Abre Steam y suscríbete como mínimo a [un luchador](STEAM.md). Espera a que terminen las descargas. Abre el juego base, selecciona el idioma inglés y el modo ventana. Cierra el juego y deja Steam abierto.
 
-To remove the mod, close Rivals and use Orbit’s uninstall button or remove only the independent installation folder. Keep Steam files and saves intact. Never redistribute the installed game. If Steam updates the game, wait for a compatible build.
+## Orbit 2.0.1
 
-[Workshop help](STEAM.md) · [Troubleshooting and issues](https://github.com/joaquinpani/Rivals-Infinity/issues)
+1. Localiza **Orbit.exe** y **SHA256SUMS.txt** en la [versión preliminar](https://github.com/joaquinpani/Rivals-Infinity/releases/tag/orbit-v2.0.1). [Comprueba la huella y revisa los avisos](SECURITY.md).
+2. **Full installation** prepara una copia nueva. **Lite installation** permite reutilizar recursos verificados. Los botones de esta edición están en inglés.
+3. Usa **Auto-detect** para localizar el juego o elige su carpeta. Selecciona una carpeta de destino fuera de Steam, de tus partidas guardadas y de cualquier instalación anterior. Orbit crea la subcarpeta Rivals Infinity.
+4. Decide si quieres el acceso directo con **Desktop shortcut**. Pulsa **Install Infinity** y espera a que termine.
+5. Abre el acceso directo o el archivo `build/Infinity.exe` de la instalación. El lanzador actualiza los personajes de Workshop antes de iniciar la copia del juego.
+
+Si ya tienes una instalación, **Already installed?** permite seleccionar su lanzador. **Restore shortcut** recupera el acceso directo. Si Steam actualiza el juego y deja de coincidir con la versión compatible, espera una actualización de Infinity.
+
+## Desinstalar
+
+Cierra Rivals y pulsa **Uninstall**. **Yes** conserva toda la carpeta con fecha y hora junto a la original. El respaldo ocupa el mismo espacio. **No** pide una segunda confirmación para mover toda la carpeta a la papelera. **Cancel** deja todo como estaba. Guarda primero tus archivos personales. Si aparecen carpetas enlazadas, conserva un respaldo y revisa su contenido.
+
+## Paquetes manuales anteriores
+
+Los paquetes completos anteriores incluyen `Install.cmd` o `Instalar.cmd`. Los ligeros admiten recursos locales o una descarga de respaldo. Sus requisitos y controles pueden diferir de los de 2.0.1. No redistribuyas la copia instalada del juego.

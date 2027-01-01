@@ -34,16 +34,14 @@ partial class Orbit {
   var lite=Btn("Lite installation",256,4,236,53,surface);
   var first=Txt("Without the Workshop mod",0,63,250,28,13,muted,false);
   var second=Txt("Already have the Infinity Workshop mod",250,63,250,28,12,muted,false);
-  var language=Btn("Language   /   Default   ▾",119,112,262,42,surface);
-  var options=new ContextMenuStrip{ShowImageMargin=false,BackColor=surface,ForeColor=Color.White,Font=language.Font};
-  language.Click+=(s,e)=>options.Show(language,0,language.Height);
-  FormClosed+=(s,e)=>options.Dispose();
+  var language=Btn("Language   /   Default   ⇄",119,112,262,42,surface);
+  bool english=false;
+  language.Click+=(s,e)=>{
+   english=!english;
+   language.Text=english?"Language   /   English   ⇄":"Language   /   Default   ⇄";
+  };
   first.TextAlign=second.TextAlign=ContentAlignment.MiddleCenter;
   startPage.Controls.AddRange(new Control[]{full,lite,first,second,language});
-  Action<bool> languageMode=english=>language.Text=english?"Language   /   English   ▾":"Language   /   Default   ▾";
-  options.Items.Add("Default",null,(s,e)=>languageMode(false));
-  options.Items.Add("English",null,(s,e)=>languageMode(true));
-  language.ContextMenuStrip=options;
   full.Click+=async(s,e)=>await Routes(false);
   lite.Click+=async(s,e)=>await Routes(true);
   pathsPage.SetBounds(78,165,498,366);
@@ -60,8 +58,8 @@ partial class Orbit {
   steam=Txt("",18,224,252,24,14,muted,false);
   state=Txt("",270,224,212,24,14,mint,false);state.TextAlign=ContentAlignment.MiddleRight;
   primary=Btn("Install Infinity",96,270,306,51,mint);
-  remove=Btn("Uninstall",278,328,143,35,surface);
-  repair=Btn("Restore shortcut",72,328,190,35,surface);
+  remove=Btn("Uninstall",251,551,152,37,surface);remove.Hide();
+  repair=Btn("Restore shortcut",154,328,190,35,surface);
   repair.Visible=false;
   shortcut=(OrbitButton)Btn("✓   Desktop shortcut",157,331,184,34,surface);
   shortcut.Checked=true;
@@ -70,7 +68,7 @@ partial class Orbit {
    shortcut.Text=shortcut.Checked?"✓   Desktop shortcut":"○   Desktop shortcut";
    shortcut.Invalidate();
   };
-  pathsPage.Controls.AddRange(new Control[]{back,refresh,orig,dest,prior,chooseBase,chooseDest,chooseOld,steam,state,primary,remove,repair,shortcut,oldLabel,
+  pathsPage.Controls.AddRange(new Control[]{back,refresh,orig,dest,prior,chooseBase,chooseDest,chooseOld,steam,state,primary,repair,shortcut,oldLabel,
    Txt("RIVALS OF AETHER",18,49,280,21,12,mint,true),Txt("INSTALL TO",18,110,280,21,12,mint,true)});
   MouseDown+=(s,e)=>drag=e.Location;
   MouseMove+=(s,e)=>{if(e.Button==MouseButtons.Left)Location=new Point(Left+e.X-drag.X,Top+e.Y-drag.Y);};
@@ -95,20 +93,70 @@ partial class Orbit {
    await Task.Delay(15);
   }
  }
+ float launch,gathering=-1;
+ struct Grain {public float x,y,angle,radius,delay; public int tone;}
+ Grain[] grains;
+ void Gather(Graphics g){
+  if(gathering<0||gathering>=1)return;
+  if(grains==null){
+   var list=new System.Collections.Generic.List<Grain>();
+   var rnd=new Random(301);
+   using(var map=new Bitmap(logo,504,504*logo.Height/logo.Width)){
+    for(int y=1;y<map.Height;y+=4)for(int x=1;x<504;x+=4){
+     Color c=map.GetPixel(x,y);
+     if(c.A<110)continue;
+     list.Add(new Grain{x=x-252,y=y-map.Height/2,angle=(float)(rnd.NextDouble()*6.283),
+      radius=70+rnd.Next(295),delay=(float)rnd.NextDouble()*.26f,
+      tone=c.R>c.B?2:c.B>c.R+30?1:0});
+    }
+   }
+   grains=list.ToArray();
+  }
+  int opacity=(int)(225*Math.Min(1,(1-gathering)*8));
+  using(var white=new SolidBrush(Color.FromArgb(opacity,240,234,255)))
+  using(var purple=new SolidBrush(Color.FromArgb(opacity,161,127,255)))
+  using(var gold=new SolidBrush(Color.FromArgb(opacity,255,199,106))){
+   foreach(var star in grains){
+    float t=Math.Min(1,Math.Max(0,(gathering-star.delay)*1.55f));
+    t=t*t*(3-2*t);
+    float r=(1-t)*star.radius;
+    double a=star.angle+t*1.65;
+    float x=327+t*star.x+r*(float)Math.Cos(a),y=327+t*star.y+r*(float)Math.Sin(a);
+    float size=1+1.9f*t;
+    g.FillRectangle(star.tone==2?gold:star.tone==1?purple:white,x,y,size,size);
+   }
+  }
+ }
+ static void Flare(Graphics g,float x,float y,float power){
+  if(power<.005f)return;
+  var state=g.Save();g.TranslateTransform(x,y);
+  for(int i=0;i<3;i++){
+   float w=(i==0?235:i==1?63:14)*power,h=(i==0?6:i==1?63:14)*power;
+   using(var p=new GraphicsPath()){
+    p.AddEllipse(-w,-h,2*w,2*h);
+    using(var b=new PathGradientBrush(p)){
+     b.CenterColor=Color.FromArgb((int)(power*245),i==1?151:255,i==1?95:239,255);
+     b.SurroundColors=new[]{Color.FromArgb(0,105,71,255)};
+     g.FillPath(b,p);
+    }
+   }
+  }
+  g.Restore(state);
+ }
  async Task OpenPortal(){
-  changing=true;clock.Start();Cue("galaxy");Cue("open");
-  await Animate(1250,t=>{Clip(t);Opacity=t;});
-  await Animate(1550,t=>{diskAlpha=1-t;logoAlpha=t;});
-  await Task.Delay(730);
-  await Animate(950,t=>logoAlpha=1-t);
+  changing=true;diskAlpha=0;gathering=0;clock.Start();Cue("void");
+  Clip(1);
+  await Animate(1850,t=>{Opacity=Math.Min(1,5*t);gathering=t;logoAlpha=Math.Max(0,(t-.80f)*5);});
+  gathering=-1;logoAlpha=1;
+  await Task.Delay(850);
+  await Animate(780,t=>logoAlpha=1-t);
   diskScale=1;diskY=184;
-  await Animate(940,t=>{diskAlpha=t;titleAlpha=t;});
-  if(!IsDisposed&&!Owned())await FadePage(startPage,true,440);
-  if(!IsDisposed)audioToggle.Show();
-  changing=false;
+  await Animate(700,t=>{diskAlpha=t;titleAlpha=t;});
+  if(!IsDisposed&&!Owned())await FadePage(startPage,true,420);
+  changing=false;if(!IsDisposed)remove.Show();
  }
  async Task Swap(bool forward){
-  Cue("shift");
+
   changing=true;
   if(startPage.Visible||pathsPage.Visible)await FadePage(forward?startPage:pathsPage,false,310);
   await Animate(620,t=>{
@@ -132,20 +180,22 @@ partial class Orbit {
   prior.Visible=chooseOld.Visible=oldLabel.Visible=light;
   shortcut.Visible=!Owned();back.Visible=!Owned();
   int offset=light?0:52;
-  state.Top=steam.Top=224-offset;primary.Top=270-offset;shortcut.Top=remove.Top=repair.Top=325-offset;
+  state.Top=steam.Top=224-offset;primary.Top=270-offset;shortcut.Top=repair.Top=325-offset;
  }
  async Task BeginFlight(){
   changing=true;
-  audioToggle.Hide();Cue("flight");Music(.23);
+  remove.Hide();Music(0);Cue("galaxy");
   await FadePage(pathsPage,false,460);
-  await Animate(650,t=>{diskY=99+228*t;diskScale=.46f+.85f*t;});
-  await Animate(950,t=>{diskScale=1.31f+6*t*t*t;diskAlpha=Math.Min(1,3*(1-t));});
-  flying=true;changing=false;flight.Restart();
+  Cue("flight");flight.Restart();
+  await Animate(710,t=>{diskY=99+228*t;diskScale=.46f+.77f*t;MenuMusic(Ambience*(1-t));Music((Ambience+.17)*t);});
+  StopTrack("void");
+  await Animate(1120,t=>{diskScale=1.23f+9*t*t*t;diskAlpha=1-t*t;launch=t;});
+  flying=true;changing=false;launch=0;
  }
  async Task FinishFlight(){
-  int wait=3000-(int)flight.ElapsedMilliseconds;
+  int wait=5000-(int)flight.ElapsedMilliseconds;
   if(wait>0)await Task.Delay(wait);
-  await Animate(870,t=>{Clip(1-t);Opacity=Math.Min(1,(1-t)*4);Music(.23*(1-t));});
+  await Animate(870,t=>{Clip(1-t);Opacity=Math.Min(1,(1-t)*4);Music((Ambience+.17)*(1-t));});
  }
  static void Caption(Graphics g,string text,float y,float size,Color ink){
   using(var font=new Font("Segoe UI",size,FontStyle.Bold,GraphicsUnit.Pixel))
@@ -155,10 +205,11 @@ partial class Orbit {
  }
  protected override void OnPaint(PaintEventArgs e){
   base.OnPaint(e);var g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;
-  if(flying){
-   double elapsed=flight.Elapsed.TotalSeconds;Tunnel(g,elapsed);
-   if(elapsed<.6)using(var veil=new SolidBrush(Color.FromArgb((int)(255*(1-elapsed/.6)),BackColor)))g.FillRectangle(veil,ClientRectangle);
-   return;
+  if(flying||launch>0){
+   double t=Math.Max(0,flight.Elapsed.TotalSeconds-.71);
+   Tunnel(g,t);
+   if(flying)return;
+   using(var veil=new SolidBrush(Color.FromArgb((int)(255*(1-launch)),BackColor)))g.FillRectangle(veil,ClientRectangle);
   }
   var rng=new Random(51);
   for(int i=0;i<370;i++){
@@ -170,29 +221,37 @@ partial class Orbit {
   if(frame!=lastFrame){portal.SelectActiveFrame(FrameDimension.Time,frame);lastFrame=frame;}
   int w=(int)(488*diskScale),h=(int)(284*diskScale);
   FadeImage(g,portal,new Rectangle(327-w/2,(int)diskY-h/2,w,h),diskAlpha);
+  if(launch>0)Flare(g,327,327,(float)Math.Sin(launch*Math.PI));
+  Gather(g);
   int lh=504*logo.Height/logo.Width;
   FadeImage(g,logo,new Rectangle(75,327-lh/2,504,lh),logoAlpha);
+  if(gathering>.72f && gathering<1)Flare(g,327,324,(float)Math.Sin(Math.PI*(gathering-.72)/.28));
   if(titleAlpha>0)Caption(g,"O R B I T",287,23,Color.FromArgb((int)(255*titleAlpha),Color.White));
   if(layer!=null)FadeImage(g,layer,layerRect,layerAlpha);
   using(var pen=new Pen(Color.FromArgb(110,132,83,214),2))g.DrawEllipse(pen,2,2,650,650);
  }
+ static int DotCount(double elapsed){
+  return 1+(int)(Math.Max(0,elapsed-1.51)/.42)%3;
+ }
  static void Tunnel(Graphics g,double t){
-  double speed=Math.Min(1,t/1.4),distance=t<1.4?t*t/2.8:t-.7;
+  double speed=Math.Min(1,t/1.05),distance=t<1.05?t*t/2.1:t-.525;
+  double burst=Math.Exp(-Math.Pow((t-1.18)/.54,2));
+  double beat=.5+.5*Math.Cos(2*Math.PI*(t-1.18)/1.2);
   var rng=new Random(782);
-  g.TranslateTransform(327,327);
+  g.TranslateTransform(327+24*(float)(Math.Sin(t*1.38)*speed),327+13*(float)(Math.Sin(t*2.1)*speed));
   using(var pool=new GraphicsPath()){
-   pool.AddEllipse(-326,-326,652,652);
+   pool.AddEllipse(-385,-385,770,770);
    using(var glow=new PathGradientBrush(pool)){
-    glow.CenterColor=Color.FromArgb(87,35,154);glow.SurroundColors=new[]{Color.FromArgb(7,4,21)};
-    g.FillEllipse(glow,-326,-326,652,652);
+    glow.CenterColor=Color.FromArgb((int)(67+100*burst+16*beat),(int)(28+81*burst),(int)(137+90*burst));glow.SurroundColors=new[]{Color.FromArgb(7,4,21)};
+    g.FillEllipse(glow,-385,-385,770,770);
    }
   }
   Color[] palette={Color.FromArgb(139,94,255),Color.FromArgb(113,198,255),Color.FromArgb(255,205,158),Color.White};
-  for(int i=0;i<690;i++){
+  for(int i=0;i<960;i++){
    double z=1-(rng.NextDouble()+distance*(.61+.018*(i%9)))%1;
-   double a=i*2.39996+t*.16+z*.16;
+   double a=i*2.39996+t*.18+z*.42;
    float r=(float)(18/(z+.052)),dx=(float)Math.Cos(a),dy=(float)Math.Sin(a);
-   float length=(float)(r*(.035+speed*(.13+r*.0016)));
+   float length=(float)(r*(.04+speed*(.14+r*.0015+.74*burst)));
    using(var pen=new Pen(Color.FromArgb(Math.Min(248,(int)(r*1.6)),palette[i%4]),.6f+r/200))
     g.DrawLine(pen,r*dx,r*dy,(r+length)*dx,(r+length)*dy);
   }
@@ -201,32 +260,26 @@ partial class Orbit {
    using(var p=new Pen(Color.FromArgb(62,165,125,255),1))
     for(int j=0;j<8;j++)g.DrawArc(p,-radius,-radius,2*radius,2*radius,j*45+(float)t*(18+i*4)*(i%2==0?1:-1),26);
   }
-  // Project successive infinity outlines past the viewer.
-  for(int lane=0;lane<3;lane++){
-   double depth=(distance*.7+lane/3.0)%1;
-   float width=(float)(74/(1.05-depth));
-   var trail=new PointF[121];
-   for(int j=0;j<=120;j++){
-    double a=Math.PI*j/60;
-    trail[j]=new PointF(width*(float)Math.Cos(a),width*.43f*(float)Math.Sin(2*a)-13);
-   }
-   using(var pen=new Pen(Color.FromArgb((int)(65*Math.Sin(depth*Math.PI)),166,109,255),width/100))g.DrawLines(pen,trail);
-  }
+  Flare(g,0,0,(float)burst);
+  // Keep the emblem in screen space while the starfield moves behind it.
+  g.ResetTransform();
+  g.TranslateTransform(327,327);
+  const float scale=130;
   var points=new PointF[241];
-  float scale=(float)(117+9*Math.Sin(t*2)+Math.Max(0,1-t)*-108);
+  float reveal=(float)Math.Min(1,Math.Max(0,(t-.82)*1.65));
   for(int i=0;i<points.Length;i++){
    double a=Math.PI*i/120;
-   points[i]=new PointF(scale*(float)Math.Cos(a),scale*.42f*(float)Math.Sin(2*a)-13);
+   points[i]=new PointF(scale*(float)Math.Cos(a),scale*.42f*(float)Math.Sin(2*a));
   }
   foreach(int width in new[]{30,16,8,3})
-   using(var p=new Pen(width==3?Color.White:Color.FromArgb(470/width,174,114,255),width)){p.LineJoin=LineJoin.Round;g.DrawLines(p,points);}
-  for(int i=0;i<72;i++){
-   var pt=points[(int)((i*240/72+t*60)%240)];
-   g.FillEllipse(i%3==0?Brushes.Gold:Brushes.White,pt.X-2,pt.Y-2,4,4);
-  }
+   using(var p=new Pen(width==3?Color.FromArgb((int)(255*reveal),Color.White):Color.FromArgb((int)(470*reveal/width),174,114,255),width)){
+    p.LineJoin=LineJoin.Round;g.DrawLines(p,points);
+   }
   g.ResetTransform();
-  int alpha=(int)(255*Math.Min(1,Math.Max(0,(t-.6)*1.9)));
-  Caption(g,"ENTER INTO THE INFINITE",419,21,Color.FromArgb(alpha,255,249,255));
+  int alpha=(int)(255*Math.Min(1,Math.Max(0,(t-1.51)*1.8)));
+  Caption(g,"ENTERING INFINITY",440,21,Color.FromArgb(alpha,255,249,255));
+  using(var ink=new SolidBrush(Color.FromArgb(alpha,255,249,255)))
+   for(int i=0;i<DotCount(t);i++)g.FillEllipse(ink,432+8*i,444,4,4);
  }
  // Only query the Windows desktop for the shortcut just created.
  static Point? DesktopIcon(){

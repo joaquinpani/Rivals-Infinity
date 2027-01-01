@@ -1,5 +1,19 @@
 from pathlib import Path
 import os,re,winreg
+
+def powershell():
+    raw=os.environ.get('INFINITY_PWSH')
+    if raw:
+        path=Path(raw)
+        if path.is_absolute() and path.name.lower()=='pwsh.exe' and path.is_file():
+            return str(path)
+        raise ValueError('Invalid PowerShell location.')
+    for folder in os.get_exec_path():
+        path=Path(folder)/'pwsh.exe'
+        if path.is_absolute() and path.is_file():
+            return str(path)
+    raise ValueError('PowerShell 7 not found.')
+
 def steam_root():
     value=os.environ.get('INFINITY_STEAM')
     if value:return Path(value)

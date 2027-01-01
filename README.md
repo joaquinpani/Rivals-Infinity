@@ -1,58 +1,86 @@
-> [!WARNING]
-> **Please pause Orbit installation.** Antivirus detections are under investigation. [Read the scan results and reporting instructions](SECURITY.md).
-
-![Rivals of Aether Infinity artwork](media/Rivals%20Infinity%20-%20Workshop%20Cover.png)
-
-### [▶ Watch the launch trailer on YouTube](https://www.youtube.com/watch?v=2nyj5qQEW_U)
-
-<a href="https://www.youtube.com/watch?v=2nyj5qQEW_U"><img src="https://img.youtube.com/vi/2nyj5qQEW_U/maxresdefault.jpg" alt="Watch the launch trailer on YouTube" width="650"></a>
-
 # Rivals Infinity
 
-A fan-made mod for local matches in Rivals of Aether. Bring your Steam Workshop fighters together in a paged roster, then head into battle with redesigned menus, music, sound effects and a new intro sequence.
+> [!IMPORTANT]
+> **[¿VirusTotal o Windows te ha detectado Orbit como virus? Lee el aviso de seguridad](#aviso-de-seguridad)**<br>
+> Hay varias compilaciones de Orbit. Antes de instalar, comprueba a cuál corresponde la alerta. Si Windows bloquea el archivo, déjalo en cuarentena.
 
-[Download](#download--installation) · [Features](#features) · [Gallery](#gallery) · [Credits](#credits--development)
+![Portada de Rivals Infinity](media/Rivals%20Infinity%20-%20Workshop%20Cover.png)
 
-[Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080) · [All releases](https://github.com/joaquinpani/Rivals-Infinity/releases)
+Reúne a tus personajes de Steam Workshop en un selector de **50 casillas por página**. Rivals Infinity es un mod independiente para partidas locales de *Rivals of Aether* en Windows. Incluye menús renovados, música, efectos de sonido y presentaciones de los luchadores antes de cada combate.
 
-## Download & installation
+[Orbit 2.0.1](#orbit-201) · [Instalación](INSTALL.md) · [Galería](#galería) · [Seguridad](#aviso-de-seguridad) · [Créditos](#créditos)
 
-**The full mod requires a separate installation.** Subscribing to the Workshop item alone does not install the character selector, battle intros or music.
+[![Ver el tráiler de lanzamiento en YouTube](https://img.youtube.com/vi/2nyj5qQEW_U/maxresdefault.jpg)](https://www.youtube.com/watch?v=2nyj5qQEW_U)
 
-**Orbit 2.0 is under review.** The source includes an English interface, optional desktop shortcut and a circular setup menu. The previous public release uses Spanish.
+## Orbit 2.0.1
 
-**Requirements:** Rivals of Aether 2.1.9.1 on Steam for Windows, 1.6 GB free, Python 3.10 or later, PowerShell 7 and at least one Workshop fighter. Keep Steam open and close Rivals after configuring it in windowed mode.
+[Versión preliminar y archivos de descarga](https://github.com/joaquinpani/Rivals-Infinity/releases/tag/orbit-v2.0.1) · [Cómo compilar desde el código fuente](DEVELOPMENT.md) · [Resultados de las pruebas](TESTS.md)
 
-[Installation & removal guide](INSTALL.md) · [Tests](TESTS.md) · [Report an issue](https://github.com/joaquinpani/Rivals-Infinity/issues)
+Orbit prepara una copia independiente del juego. Elige **Full installation** para instalar por primera vez. **Lite installation** permite reutilizar recursos verificados de una instalación anterior o de [Infinity Lite](https://steamcommunity.com/sharedfiles/filedetails/?id=3867554080). La suscripción a ese escenario por sí sola no instala el selector, las presentaciones ni la música.
 
-## Features
+Necesitas *Rivals of Aether* 2.1.9.1 de Steam, Windows, al menos 1,6 GB libres más espacio temporal, Python 3.10 o posterior, PowerShell 7 y al menos un luchador de Workshop. La interfaz de Orbit está en inglés. La [guía en español](INSTALL.md) explica sus botones y cómo conservar una copia de respaldo al desinstalar.
 
-**Workshop roster** — Browse up to 50 fighter slots per page and select with keyboard or controller.<br>**Local play** — Up to four players, with colored slots and configurable CPU rivals.<br>**Before the fight** — A READY confirmation screen and animated fighter introductions.<br>**Sound** — A new main-menu theme, two Versus arrangements, navigation effects and three intro sound endings.
+### Para jugar en casa
 
-## Gallery
+- Recorre el catálogo con teclado o mando. Infinity actualiza la lista al iniciar el juego.
+- Configura hasta cuatro participantes locales, con colores individuales y rivales controlados por la CPU.
+- Confirma la selección en la pantalla READY y mira la presentación de los luchadores antes del combate.
+- Escucha el tema del menú, los arreglos de Versus y los efectos de navegación.
 
-### Main menu
+## Aviso de seguridad
 
-<img src="media/Rivnfinity%20-%20Menu.png" alt="Redesigned main menu" width="650">
+**El resultado de 8/67 corresponde a Orbit 2.0.0 con cuatro pistas de audio.** Ocho motores marcaron el mismo archivo. El número no representa ocho virus distintos. La compilación 2.0.1 tiene otra huella y requiere su propio informe.
 
-### Workshop character selector
+| Archivo | Resultado registrado | Inicio de la huella SHA-256 |
+|---|---|---|
+| Orbit 2.0.1 preliminar | [Sin informe disponible al consultar la huella](https://www.virustotal.com/gui/file/a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543) | `a2ab91de` |
+| Orbit 2.0.0 con cuatro pistas | [8 de 67](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734) | `044993fb` |
+| Orbit 2.0.0 anterior | [10 de 69](https://www.virustotal.com/gui/file/415ab809dbcdea1119d199f72d7ed79b5acc4073f831000992558d0cbc4012f1) | `415ab809` |
+| Orbit 1.2.0 | [7 de 69](https://www.virustotal.com/gui/file/ecdb5c3f6623bf8bc392cc1a245e7221513a5f727c85e7a67db87c81bf520cec) | `ecdb5c3f` |
 
-<img src="media/Captura%20de%20pantalla%202026-12-29%20203943.png" alt="Paged Workshop character selector" width="650">
+El motor de Microsoft en VirusTotal clasificó la copia de cuatro pistas como `Trojan:Win32/Wacatac.B!ml`. Un análisis local de Defender sobre ese archivo no encontró amenazas. También recibimos una alerta de un jugador con otro nombre de detección y sin la huella del archivo. Seguimos investigando. Ninguno de esos resultados identifica la instrucción que originó el aviso.
 
-### Battle introductions
+**Si recibes una alerta**, mantén la protección activa y no agregues exclusiones. [Consulta los ocho resultados y las huellas completas](SECURITY.md) o [envía un informe](https://github.com/joaquinpani/Rivals-Infinity/issues/new) sin incluir nombres de usuario ni rutas privadas.
 
-<img src="media/Rivals%20Infinity%20-%20Battle%20Intros.png" alt="Fighters in the battle intro" width="650">
+### Qué puedes revisar en el código
 
-### Infinity intro logo
+Los enlaces muestran la versión 2.0.1. Describen operaciones que puedes comprobar directamente. No sabemos si alguna de ellas influyó en el resultado de 2.0.0.
 
-<img src="media/Rivals%20Infinity%20-%20Intro%20Logo.png" alt="Glowing Infinity symbol in the intro" width="650">
+| Pregunta | Función y comprobación |
+|---|---|
+| ¿Qué consulta en Windows? | [Localiza Steam](paths50.py#L17-L34) y [lee el identificador del usuario activo](steam_order.py#L17-L27) para encontrar sus suscripciones locales. |
+| ¿Por qué abre Python y PowerShell? | [Comprueba los intérpretes](installer/RuntimeTrust.cs#L31-L70) y [genera el catálogo](prepare50.py#L142-L177) con los retratos de Workshop. Los archivos de trabajo se crean en una carpeta temporal. |
+| ¿Qué cambia del juego? | [Prepara una copia aparte](installer/setup.py#L246-L286) y adapta en ella la referencia a la biblioteca del mando. Comprueba la huella del ejecutable preparado antes de escribirlo. |
+| ¿Por qué lee píxeles? | [La capa superpuesta](src/monitor50.h#L17-L69) necesita reconocer las pantallas del juego para sincronizar el selector y las transiciones. En la región visible pueden aparecer ventanas superpuestas. |
+| ¿Dónde guarda la música? | [El reproductor de Orbit](installer/Audio.cs#L10-L35) abre cuatro pistas incluidas en el instalador y trata de eliminar las copias temporales al cerrar. |
+| ¿Qué ocurre al desinstalar? | [Orbit comprueba la carpeta](installer/Orbit.cs#L145-L206) y permite conservarla como respaldo o mandarla completa a la papelera tras confirmar. |
 
-The fighters and character art shown are examples from independent Workshop mods, created by their respective authors and downloaded separately.
+[Informe técnico, límites de las pruebas y vías de revisión](SECURITY.md) · [Volver al inicio](#rivals-infinity)
 
-## Credits & development
+## Galería
 
-Rivals Infinity is by Joaquín Pani (Joaquín Maker), on behalf of JM Studios. Rivals of Aether was created by Aether Studios. This is an independent fan project, not affiliated with or endorsed by Aether Studios; you need your own copy of the game.
+### Menú principal
 
-AI tools assisted the development of parts of the selector code, graphics, animations and documentation. The creator chose the changes, tested versions and refined the results.
+<img src="media/Rivnfinity%20-%20Menu.png" alt="Menú principal de Infinity" width="650">
 
-[Resource credits](CREDITS.md) · [Build instructions](DEVELOPMENT.md) · [GPL-3.0 license](LICENSE). Audio uses, among other sources, VSCO 2 Community Edition samples by Versilian Studios. Third-party works remain the property of their respective owners.
+### Selector de personajes de Workshop
+
+<img src="media/Captura%20de%20pantalla%202026-12-29%20203943.png" alt="Selector de luchadores organizado por páginas" width="650">
+
+### Presentación del combate
+
+<img src="media/Rivals%20Infinity%20-%20Battle%20Intros.png" alt="Presentación de los luchadores antes del combate" width="650">
+
+### Entrada de Infinity
+
+<img src="media/Rivals%20Infinity%20-%20Intro%20Logo.png" alt="Símbolo de Infinity en la introducción" width="650">
+
+Los personajes de las imágenes pertenecen a sus respectivos autores. Cada jugador los descarga por separado desde [Steam Workshop](STEAM.md).
+
+## Créditos
+
+Joaquín Pani (Joaquín Maker), de JM Studios, dirige Rivals Infinity. Aether Studios creó *Rivals of Aether*. Este proyecto de fans es independiente y requiere tu propia copia del juego.
+
+Se usaron herramientas de inteligencia artificial para partes del código, los gráficos, las animaciones y la documentación. El creador seleccionó los cambios y probó las versiones.
+
+[Autores y recursos](CREDITS.md) · [Licencia GPLv3](LICENSE) · [Historial de versiones](https://github.com/joaquinpani/Rivals-Infinity/releases)
