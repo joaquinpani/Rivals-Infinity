@@ -18,6 +18,6 @@ For manual packages, put Infinity-recursos.zip in a folder named publicar beside
 
 ## Portal interface
 
-The menu uses media/portal-orbit.gif. Regenerate it with Python, NumPy and Pillow by running `python installer/render_portal.py` from the repository root. The animation uses 64 frames at 40 ms each. The flight scene runs until setup finishes. The optional shortcut effect asks Windows for the newly created desktop icon position and falls back to the screen center when unavailable.
+The menu uses media/portal-orbit.gif. Regenerate it with Python, NumPy and Pillow by running `python installer/render_portal.py` from the repository root. The animation uses 64 frames at 40 ms each. The flight scene runs until setup finishes. The optional shortcut effect asks Windows for the newly created desktop icon position and uses an estimated free primary desktop cell until Explorer reports the final position.
 
-Default allows either installation mode. Selecting English explicitly requires Full to avoid reusing older textures. English is the only bundled language.
+Default and English both support Full and Lite. English is the only bundled language. Auto-detect reads Steam library manifests and looks for the Infinity Workshop item.

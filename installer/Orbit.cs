@@ -29,13 +29,17 @@ partial class Orbit:Form {
  Label Txt(string s,int x,int y,int w,int h,int size,Color c,bool bold){
  var l=new Label{Text=s,Location=new Point(x,y),Size=new Size(w,h),ForeColor=c,Font=new Font("Segoe UI",size,bold?FontStyle.Bold:FontStyle.Regular,GraphicsUnit.Pixel),TextAlign=ContentAlignment.MiddleLeft,AutoEllipsis=true};Controls.Add(l);return l;}
  Button Btn(string s,int x,int y,int w,int h,Color c){
- var b=new Button{Text=s,Location=new Point(x,y),Size=new Size(w,h),FlatStyle=FlatStyle.Flat,BackColor=c,ForeColor=c==mint?BackColor:Color.White,Font=new Font("Segoe UI",15,FontStyle.Bold,GraphicsUnit.Pixel),Cursor=Cursors.Hand};
+ var b=new OrbitButton{Accent=c==mint,Text=s,Location=new Point(x,y),Size=new Size(w,h),FlatStyle=FlatStyle.Flat,BackColor=c,ForeColor=c==mint?BackColor:Color.White,Font=new Font("Segoe UI",15,FontStyle.Bold,GraphicsUnit.Pixel),Cursor=Cursors.Hand};
  b.FlatAppearance.BorderSize=0;Controls.Add(b);return b;}
  void Paths(){
-  orig.Text=source.Length==0?"Select the Rivals of Aether folder":source;
-  dest.Text=game;
-  prior.Text=previous.Length==0?"Choose Infinity Lite or an earlier installation":previous;
-  foreach(var l in new[]{orig,dest,prior})tip.SetToolTip(l,l.Text);
+  orig.Text=source.Length==0?"Select the Rivals of Aether folder":ShortPath(source);
+  dest.Text=ShortPath(game);
+  prior.Text=previous.Length==0?"Select your Infinity Workshop mod":ShortPath(previous);
+  tip.SetToolTip(orig,source);tip.SetToolTip(dest,game);tip.SetToolTip(prior,previous);
+ }
+ static string ShortPath(string path){
+  if(path.Length<=42)return path;
+  return Path.GetPathRoot(path)+"…"+path.Substring(path.Length-35);
  }
  void Save(){
   Directory.CreateDirectory(home);
@@ -86,18 +90,12 @@ partial class Orbit:Form {
   };
   dest.Cursor=Cursors.Hand;dest.Click+=(s,e)=>{if(Owned())Process.Start("explorer.exe","\""+game+"\"");};
  Shown+=async(s,e)=>{await OpenPortal();if(!IsDisposed && Owned())await Routes(false);};
- refresh.Click+=async(s,e)=>{
-  if(busy)return;
-  string before=source;
-  source="";
-  await Run(false);
-  if(source.Length==0){source=before;Paths();}
- };
- FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};
+ refresh.Click+=async(s,e)=>await Detect();
+ FormClosing+=(s,e)=>{if(busy||changing)e.Cancel=true;};
  primary.Click+=async(s,e)=>{
  if(Playing())return;
  if(Owned()){if(File.Exists(exe))Process.Start(new ProcessStartInfo(exe){WorkingDirectory=game});return;}
- BeginFlight();await Run(true);};
+ await BeginFlight();if(!IsDisposed)await Run(true);};
  remove.Click+=(s,e)=>{
  if(Playing()||!Owned())return;
  if(MessageBox.Show("Only this folder and its contents will move to the Recycle Bin:\n\n"+game+"\n\nUninstall Infinity?","Orbit",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
