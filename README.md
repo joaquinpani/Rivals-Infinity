@@ -55,15 +55,11 @@ Requirements: Windows, Steam's *Rivals of Aether* 2.1.9.1, at least 1.6 GB free 
 
 Two players reported antivirus warnings or installation troubles. We take those reports seriously and are documenting the actual results rather than hiding them.
 
-**Orbit 2.0.1: 7 detections out of 70 engines.** [VirusTotal report](https://www.virustotal.com/gui/file/a2ab91de3ab0bbe26202f42049203fa5f054c164ba052af8b53e6154bb186543)
+**Orbit 2.0.2: 6 detections out of 69 engines.** The scan completed January 1, 2027; Microsoft reported `Undetected` for this exact build. [VirusTotal report](https://www.virustotal.com/gui/file/d995b852f6e31384d7893a02c18cd908d2bb59b819a5c08e6ddc1253550c9daf)
 
-![VirusTotal report for Orbit 2.0.1](media/virustotal-2.0.1.jpg)
+![VirusTotal report for Orbit 2.0.2](https://github.com/user-attachments/assets/8ac78379-5590-4de7-bc86-55522399b409)
 
-**Orbit 2.0.0 with four tracks: 8 detections out of 67 engines.** [VirusTotal report](https://www.virustotal.com/gui/file/044993fb18a779bd88ffd4e291d050fc956d32b55cbb64f4ebd3407de538f734)
-
-![VirusTotal report for Orbit 2.0.0](media/virustotal-2.0.0-four-tracks.jpg)
-
-These are vendor verdicts on individual builds, not eight or seven independently identified infections. They do not identify a source-code line. The new 2.0.2 build must be assessed separately; we do not claim it is free of detections or that earlier classifications are confirmed false positives.
+These are vendor verdicts, not six independently identified infections. They do not identify a source-code line, and the alerts remain unresolved. Earlier reports were for different builds; we do not claim Orbit is free of detections or that those classifications are confirmed false positives.
 
 Read **[the detailed security report](SECURITY.md)** for each vendor's exact label, source locations, why these operations exist, verification results and how to report a warning. Orbit is unsigned. If you are not comfortable installing it, wait; do not override your security software.
 
